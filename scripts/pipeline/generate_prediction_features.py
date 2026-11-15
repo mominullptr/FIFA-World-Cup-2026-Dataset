@@ -2,13 +2,19 @@ import os
 import csv
 import json
 from datetime import datetime
+from pathlib import Path
 
-# Get current workspace directory
-workspace_dir = os.path.dirname(os.path.abspath(__file__))
+# Get project root and data directories
+ROOT_DIR = Path(__file__).resolve().parents[2]
+DATA_CSV_DIR = ROOT_DIR / "data" / "csv"
+DATA_ML_DIR = ROOT_DIR / "data" / "ml"
+DATA_ML_DIR.mkdir(parents=True, exist_ok=True)
 
 def load_csv(filename):
-    path = os.path.join(workspace_dir, filename)
-    if not os.path.exists(path):
+    path = DATA_CSV_DIR / filename
+    if not path.exists():
+        path = ROOT_DIR / filename
+    if not path.exists():
         return []
     with open(path, "r", newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
@@ -353,9 +359,9 @@ def main():
             })
 
     # Write output prediction features datasets
-    out_path_merged = os.path.join(workspace_dir, "match_prediction_features.csv")
-    out_path_x = os.path.join(workspace_dir, "match_prediction_features_X.csv")
-    out_path_y = os.path.join(workspace_dir, "match_prediction_targets_y.csv")
+    out_path_merged = str(DATA_ML_DIR / "match_prediction_features.csv")
+    out_path_x = str(DATA_ML_DIR / "match_prediction_features_X.csv")
+    out_path_y = str(DATA_ML_DIR / "match_prediction_targets_y.csv")
 
     # 1. Merged ML dataset: 60 pre-match features + 1 target label (match_result) -> ZERO post-match score leakage!
     clean_feature_headers = feature_headers[:60] + ["match_result"]

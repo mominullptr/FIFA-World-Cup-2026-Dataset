@@ -2,8 +2,10 @@ import os
 import csv
 import json
 import unicodedata
+from pathlib import Path
 
-workspace_dir = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = Path(__file__).resolve().parents[2]
+DATA_CSV_DIR = ROOT_DIR / "data" / "csv"
 
 def unidecode(text):
     text = unicodedata.normalize('NFD', text)
@@ -119,7 +121,7 @@ def names_match(scorer, player_name):
     return False
 
 def load_csv(filename):
-    path = os.path.join(workspace_dir, filename)
+    path = DATA_CSV_DIR / filename
     with open(path, "r", newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
@@ -204,7 +206,7 @@ def main():
         events_by_player[pid].append((mid, etype))
 
     # Load real match details for own goals and penalties
-    details_path = os.path.join(workspace_dir, "real_match_details.json")
+    details_path = DATA_CSV_DIR / "real_match_details.json"
     with open(details_path, "r", encoding="utf-8") as f:
         real_matches = json.load(f)
 
@@ -340,7 +342,7 @@ def main():
     rows.sort(key=lambda r: r[0])
 
     # Write output CSV
-    output_path = os.path.join(workspace_dir, "player_stats.csv")
+    output_path = DATA_CSV_DIR / "player_stats.csv"
     with open(output_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(headers)

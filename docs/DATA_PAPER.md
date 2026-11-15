@@ -54,14 +54,14 @@ $$\text{Official FIFA Bulletins} \succ \text{Sofascore Technical Summaries} \suc
 
 Figure 1 outlines the complete end-to-end data acquisition, entity resolution, relational normalization, and programmatic verification pipeline.
 
-![Figure 1](figure1_pipeline_diagram.png)
+![Figure 1](../assets/figures/figure1_pipeline_diagram.png)
 **Figure 1 | End-to-end data acquisition, entity resolution, 3NF relational normalization (12 tables), and programmatic verification pipeline.** Schematic overview of raw feed harvesting, 3NF decomposition into 12 tables, 10-stage validation suite, and multi-format delivery.
 
 ### 3.2 Relational Normalization & Feature Engineering
 
 The database was decomposed into 12 tables adhering to 3NF principles. The complete relational entity-relationship structure and foreign key relationships are depicted in Figure 2.
 
-![Figure 2](figure2_erd_diagram.png)
+![Figure 2](../assets/figures/figure2_erd_diagram.png)
 **Figure 2 | Relational Entity-Relationship Diagram (ERD) Schema.** Structural layout capturing primary key (PK) and foreign key (FK) constraints across all 12 normalized database tables.
 
 Expected goals ($xG$), Elo rating differentials, and rolling team form were calculated using formal expressions:
@@ -164,12 +164,12 @@ Table 3 details the assertions executed across all database entities, multi-form
 
 Figure 3 demonstrates the strong empirical correlation between team expected goals ($xG$) and actual goals scored across all 208 team match performances (Pearson's $r = 0.81, p < 0.001$, $n = 208$).
 
-![Figure 3](figure3_xg_vs_actual_goals.png)
+![Figure 3](../assets/figures/figure3_xg_vs_actual_goals.png)
 **Figure 3 | Correlation between Expected Goals (xG) and actual goals scored across 208 team match performances.** Linear regression fit with identity dashed line ($y = x$) demonstrating expected goals calibration (Pearson's $r = 0.81, p < 0.001$, $n = 208$).
 
 Figure 4 presents the distribution of aggregated squad market valuations (€ Millions) across the top qualified nations by FIFA confederation.
 
-![Figure 4](figure4_squad_value_distribution.png)
+![Figure 4](../assets/figures/figure4_squad_value_distribution.png)
 **Figure 4 | Aggregated squad market valuations (€ Millions) for the top 15 qualified nations by FIFA confederation.** Distribution of squad market valuations highlighting economic disparities across UEFA, CONMEBOL, CONCACAF, AFC, and CAF qualified teams.
 
 ---

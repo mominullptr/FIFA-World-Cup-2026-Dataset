@@ -1,0 +1,18 @@
+{
+  "Naive Majority Baseline": {
+    "accuracy": 50.0,
+    "log_loss": 1.06
+  },
+  "Logistic Regression": {
+    "accuracy": 56.2,
+    "log_loss": 1.1
+  },
+  "Random Forest (100 trees)": {
+    "accuracy": 59.4,
+    "log_loss": 0.83
+  },
+  "XGBoost Classifier": {
+    "accuracy": 56.2,
+    "log_loss": 0.88
+  }
+}

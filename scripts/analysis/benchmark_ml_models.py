@@ -16,8 +16,11 @@ try:
 except ImportError:
     HAS_XGB = False
 
-workspace_dir = os.path.dirname(os.path.abspath(__file__))
-features_path = os.path.join(workspace_dir, "match_prediction_features.csv")
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parents[2]
+features_path = ROOT_DIR / "data" / "ml" / "match_prediction_features.csv"
+analysis_dir = Path(__file__).resolve().parent
 
 def main():
     print("====================================================")
@@ -161,7 +164,7 @@ def main():
         print(f"{model:<30} | {metrics['accuracy']:>6.1f}%    | {metrics['log_loss']:>6.2f}")
 
     # Save to json artifact
-    out_json = os.path.join(workspace_dir, "benchmark_results.json")
+    out_json = analysis_dir / "benchmark_results.json"
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)
     print(f"\nSaved empirical benchmark metrics to: {out_json}")

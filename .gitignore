@@ -7,65 +7,44 @@ venv_new/
 *.pyc
 __pycache__/
 
-# Deployment tools and cache directories
-deploy_kaggle.py
-deploy_hf.py
-deploy_zenodo.py
-deploy_*.py
-dataset-metadata.json
-.kaggleignore
+# Deployment build outputs & credentials
 .kaggle/
+.kaggleignore
 hf_dist/
 kaggle_dist/
 zenodo_dist/
 .puku/
 
-# Internal research/draft scripts, converters & figure generators
-build_publication_docx.py
-build_publication_*.py
-render_nature_figures.py
-render_*.py
-generate_figures.py
-convert_to_pdf.ps1
-*.ps1
-audit_fifa_tsg_spotcheck.py
-audit_*.py
-update_market_values.py
+# Scratch & local temporary files
 scratch/
 _*.py
+*.ps1
+*.bak
+*.csv.bak*
 
-# Internal audit logs & anomalies logs
-ingestion_anomalies_log.csv
-tsg_spotcheck_audit_results.csv
-*anomalies*.csv
-*audit*.csv
-
-# Binary document formats, drafts & lock files
+# Binary documents, lock files & temporary build logs
 *.docx
 ~$*
-*.pdf
-figure*.pdf
-*.svg
+*anomalies*.csv
+
+# Temporary root images
 fig1_*.png
 fig2_*.png
 fig3_*.png
 
-# Temporary and backup files
-*.txt
-*.csv.bak*
-*.bak
-
-# JSON files - ignore by default but keep website and source data JSONs
+# JSON files - ignore arbitrary JSON but allow core data & web JSONs
 *.json
 !*predictions.json
 !*fifa-world-cup.json
+!data/csv/real_match_details.json
 !real_match_details.json
-prediction_cover.png
+!scripts/analysis/benchmark_results.json
 
-# Internal documentation and workflows
-schema_relationships.md
+# Internal workflows
 .github/
 
 # Allow robots.txt even though *.txt is ignored
+*.txt
 !robots.txt
 !docs/robots.txt
+!requirements.txt

@@ -1,0 +1,258 @@
+<svg viewBox="0 0 1600 1150" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <filter id="erd-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.08"/>
+    </filter>
+    <marker id="erd-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="1150" fill="#ffffff"/>
+
+  <!-- Title Header -->
+  <rect x="40" y="20" width="1520" height="45" rx="5" fill="#0f172a"/>
+  <text x="800" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff" letter-spacing="1">
+    FIGURE 2: 3NF RELATIONAL ENTITY-RELATIONSHIP DIAGRAM (ERD) — ALL 12 TABLES
+  </text>
+
+  <!-- ==================== TABLE 1: TEAMS ==================== -->
+  <g transform="translate(50, 90)" filter="url(#erd-shadow)">
+    <rect x="0" y="0" width="260" height="210" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+    <path d="M 0,5 Q 0,0 5,0 L 255,0 Q 260,0 260,5 L 260,28 L 0,28 Z" fill="#0284c7"/>
+    <text x="130" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">TEAMS (48 Rows)</text>
+    <g transform="translate(12, 45)" font-size="10" fill="#1e293b" font-family="'Consolas', monospace">
+      <text x="0" y="0" font-weight="700" fill="#0284c7">PK  team_id : INT</text>
+      <text x="0" y="18">    team_name : VARCHAR(64)</text>
+      <text x="0" y="36">    fifa_code : VARCHAR(3)</text>
+      <text x="0" y="54">    group_letter : VARCHAR(1)</text>
+      <text x="0" y="72">    confederation : VARCHAR(16)</text>
+      <text x="0" y="90">    fifa_ranking_pre : INT</text>
+      <text x="0" y="108">    elo_rating : INT</text>
+      <text x="0" y="126">    manager_name : VARCHAR(64)</text>
+      <text x="0" y="144" fill="#64748b">    qualified_date : DATE</text>
+    </g>
+  </g>
+
+  <!-- ==================== TABLE 2: VENUES ==================== -->
+  <g transform="translate(340, 90)" filter="url(#erd-shadow)">
+    <rect x="0" y="0" width="250" height="210" rx="5" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+    <path d="M 0,5 Q 0,0 5,0 L 245,0 Q 250,0 250,5 L 250,28 L 0,28 Z" fill="#0d9488"/>
+    <text x="125" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">VENUES (16 Rows)</text>
+    <g transform="translate(12, 45)" font-size="10" fill="#1e293b" font-family="'Consolas', monospace">
+      <text x="0" y="0" font-weight="700" fill="#0d9488">PK  venue_id : INT</text>
+      <text x="0" y="18">    stadium_name : VARCHAR(64)</text>
+      <text x="0" y="36">    city : VARCHAR(32)</text>
+      <text x="0" y="54">    country : VARCHAR(32)</text>
+      <text x="0" y="72">    capacity : INT</text>
+      <text x="0" y="90">    latitude : DECIMAL(9,6)</text>
+      <text x="0" y="108">    longitude : DECIMAL(9,6)</text>
+      <text x="0" y="126">    elevation_meters : INT</text>
+      <text x="0" y="144" fill="#64748b">    roof_type : VARCHAR(24)</text>
+    </g>
+  </g>
+
+  <!-- ==================== TABLE 3: TOURNAMENT_STAGES ==================== -->
+  <g transform="translate(620, 90)" filter="url(#erd-shadow)">
+    <rect x="0" y="0" width="230" height="120" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+    <path d="M 0,5 Q 0,0 5,0 L 225,0 Q 230,0 230,5 L 230,28 L 0,28 Z" fill="#d97706"/>
+    <text x="115" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">TOURNAMENT_STAGES (7 Rows)</text>
+    <g transform="translate(12, 45)" font-size="10" fill="#1e293b" font-family="'Consolas', monospace">
+      <text x="0" y="0" font-weight="700" fill="#d97706">PK  stage_id : INT</text>
+      <text x="0" y="18">    stage_name : VARCHAR(32)</text>
+      <text x="0" y="36">    is_knockout : BOOLEAN</text>
+      <text x="0" y="54" fill="#64748b">    total_matches : INT</text>
+    </g>
+  </g>
+
+  <!-- ==================== TABLE 4: REFEREES ==================== -->
+  <g transform="translate(880, 90)" filter="url(#erd-shadow)">
+    <rect x="0" y="0" width="230" height="140" rx="5" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+    <path d="M 0,5 Q 0,0 5,0 L 225,0 Q 230,0 230,5 L 230,28 L 0,28 Z" fill="#7c3aed"/>
+    <text x="115" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">REFEREES (28 Rows)</text>
+    <g transform="translate(12, 45)" font-size="10" fill="#1e293b" font-family="'Consolas', monospace">
+      <text x="0" y="0" font-weight="700" fill="#7c3aed">PK  referee_id : INT</text>
+      <text x="0" y="18">    name : VARCHAR(64)</text>
+      <text x="0" y="36">    country : VARCHAR(32)</text>
+      <text x="0" y="54">    confederation : VARCHAR(16)</text>
+      <text x="0" y="72">    avg_cards_per_game : FLOAT</text>
+    </g>
+  </g>
+
+  <!-- ==================== TABLE 5: SQUADS_AND_PLAYERS ==================== -->
+  <g transform="translate(50, 340)" filter="url(#erd-shadow)">
+    <rect x="0" y="0" width="260" height="235" rx="5" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <path d="M 0,5 Q 0,0 5,0 L 255,0 Q 260,0 260,5 L 260,28 L 0,28 Z" fill="#2563eb"/>
+    <text x="130" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">SQUADS_AND_PLAYERS (1,248)</text>
+    <g transform="translate(12, 45)" font-size="10" fill="#1e293b" font-family="'Consolas', monospace">
+      <text x="0" y="0" font-weight="700" fill="#2563eb">PK  player_id : INT</text>
+      <text x="0" y="18" font-weight="600" fill="#0284c7">FK  team_id : INT → TEAMS</text>
+      <text x="0" y="36">    player_name : VARCHAR(64)</text>
+      <text x="0" y="54">    position : VARCHAR(4)</text>
+      <text x="0" y="72">    club_team : VARCHAR(64)</text>
+      <text x="0" y="90">    market_value_eur : BIGINT</text>
+      <text x="0" y="108">    caps : INT</text>
+      <text x="0" y="126">    date_of_birth : DATE</text>
+      <text x="0" y="144">    height_cm : INT</text>
+      <text x="0" y="162">    goals : INT</text>
+    </g>
+  </g>
+
+  <!-- ==================== TABLE 6: MATCHES ==================== -->
+  <g transform="translate(520, 260)" filter="url(#erd-shadow)">
+    <rect x="0" y="0" width="350" height="340" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+    <path d="M 0,5 Q 0,0 5,0 L 345,0 Q 350,0 350,5 L 350,30 L 0,30 Z" fill="#b91c1c"/>
+    <text x="175" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">MATCHES (104 Official Matches)</text>
+    <g transform="translate(14, 48)" font-size="10" fill="#1e293b" font-family="'Consolas', monospace">
+      <text x="0" y="0" font-weight="700" fill="#b91c1c">PK  match_id : INT</text>
+      <text x="0" y="18">    date : DATE</text>
+      <text x="0" y="36">    kickoff_time_utc : TIME</text>
+      <text x="0" y="54" font-weight="600" fill="#d97706">FK  stage_id : INT → TOURNAMENT_STAGES</text>
+      <text x="0" y="72" font-weight="600" fill="#0d9488">FK  venue_id : INT → VENUES</text>
+      <text x="0" y="90" font-weight="600" fill="#0284c7">FK  home_team_id : INT → TEAMS</text>
+      <text x="0" y="108" font-weight="600" fill="#0284c7">FK  away_team_id : INT → TEAMS</text>
+      <text x="0" y="126">    home_score : INT</text>
+      <text x="0" y="144">    away_score : INT</text>
+      <text x="0" y="162">    home_penalty : INT (NULLABLE)</text>
+      <text x="0" y="180">    away_penalty : INT (NULLABLE)</text>
+      <text x="0" y="198">    status : VARCHAR(16) ('Completed')</text>
+      <text x="0" y="216">    result_type : VARCHAR(16) ('Regular'/'AET'/'Penalties')</text>
+      <text x="0" y="234">    home_xg : DECIMAL(4,2)</text>
+      <text x="0" y="252">    away_xg : DECIMAL(4,2)</text>
+      <text x="0" y="270" font-weight="600" fill="#7c3aed">FK  referee_id : INT → REFEREES</text>
+      <text x="0" y="288" font-weight="600" fill="#2563eb">FK  player_of_the_match_id : INT → PLAYERS</text>
+    </g>
+  </g>
+
+  <!-- ==================== TABLE 7: MATCH_EVENTS ==================== -->
+  <g transform="translate(930, 260)" filter="url(#erd-shadow)">
+    <rect x="0" y="0" width="280" height="175" rx="5" fill="#ffffff" stroke="#c026d3" stroke-width="2"/>
+    <path d="M 0,5 Q 0,0 5,0 L 275,0 Q 280,0 280,5 L 280,28 L 0,28 Z" fill="#c026d3"/>
+    <text x="140" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">MATCH_EVENTS (601 Records)</text>
+    <g transform="translate(12, 45)" font-size="10" fill="#1e293b" font-family="'Consolas', monospace">
+      <text x="0" y="0" font-weight="700" fill="#c026d3">PK  event_id : INT</text>
+      <text x="0" y="18" font-weight="600" fill="#b91c1c">FK  match_id : INT → MATCHES</text>
+      <text x="0" y="36">    minute : INT</text>
+      <text x="0" y="54">    event_type : VARCHAR(32)</text>
+      <text x="0" y="72" font-weight="600" fill="#0284c7">FK  team_id : INT → TEAMS</text>
+      <text x="0" y="90" font-weight="600" fill="#2563eb">FK  player_id : INT → PLAYERS</text>
+      <text x="0" y="108" fill="#64748b">    description : TEXT</text>
+    </g>
+  </g>
+
+  <!-- ==================== TABLE 8: MATCH_LINEUPS ==================== -->
+  <g transform="translate(930, 465)" filter="url(#erd-shadow)">
+    <rect x="0" y="0" width="280" height="185" rx="5" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+    <path d="M 0,5 Q 0,0 5,0 L 275,0 Q 280,0 280,5 L 280,28 L 0,28 Z" fill="#ea580c"/>
+    <text x="140" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">MATCH_LINEUPS (5,408 Records)</text>
+    <g transform="translate(12, 45)" font-size="10" fill="#1e293b" font-family="'Consolas', monospace">
+      <text x="0" y="0" font-weight="700" fill="#ea580c">PK  lineup_id : INT</text>
+      <text x="0" y="18" font-weight="600" fill="#b91c1c">FK  match_id : INT → MATCHES</text>
+      <text x="0" y="36" font-weight="600" fill="#2563eb">FK  player_id : INT → PLAYERS</text>
+      <text x="0" y="54" font-weight="600" fill="#0284c7">FK  team_id : INT → TEAMS</text>
+      <text x="0" y="72">    is_starting_xi : TINYINT (0 or 1)</text>
+      <text x="0" y="90">    tactical_position : VARCHAR(8)</text>
+      <text x="0" y="108">    minutes_played : INT (0 - 120)</text>
+    </g>
+  </g>
+
+  <!-- ==================== TABLE 9: MATCH_TEAM_STATS ==================== -->
+  <g transform="translate(50, 610)" filter="url(#erd-shadow)">
+    <rect x="0" y="0" width="260" height="225" rx="5" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+    <path d="M 0,5 Q 0,0 5,0 L 255,0 Q 260,0 260,5 L 260,28 L 0,28 Z" fill="#059669"/>
+    <text x="130" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">MATCH_TEAM_STATS (208 Rows)</text>
+    <g transform="translate(12, 45)" font-size="10" fill="#1e293b" font-family="'Consolas', monospace">
+      <text x="0" y="0" font-weight="700" fill="#059669">PK,FK match_id : INT → MATCHES</text>
+      <text x="0" y="18" font-weight="700" fill="#059669">PK,FK team_id : INT → TEAMS</text>
+      <text x="0" y="36">      possession_pct : INT</text>
+      <text x="0" y="54">      total_shots : INT</text>
+      <text x="0" y="72">      shots_on_target : INT</text>
+      <text x="0" y="90">      corners : INT</text>
+      <text x="0" y="108">      fouls : INT</text>
+      <text x="0" y="126">      offsides : INT</text>
+      <text x="0" y="144">      saves : INT</text>
+    </g>
+  </g>
+
+  <!-- ==================== TABLE 10: PLAYER_STATS ==================== -->
+  <g transform="translate(340, 630)" filter="url(#erd-shadow)">
+    <rect x="0" y="0" width="280" height="340" rx="5" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+    <path d="M 0,5 Q 0,0 5,0 L 275,0 Q 280,0 280,5 L 280,28 L 0,28 Z" fill="#4f46e5"/>
+    <text x="140" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">PLAYER_STATS (1,248 Records)</text>
+    <g transform="translate(12, 45)" font-size="10" fill="#1e293b" font-family="'Consolas', monospace">
+      <text x="0" y="0" font-weight="700" fill="#4f46e5">PK,FK player_id : INT → PLAYERS</text>
+      <text x="0" y="18">      player_name : VARCHAR(64)</text>
+      <text x="0" y="36" font-weight="600" fill="#0284c7">FK    team_id : INT → TEAMS</text>
+      <text x="0" y="54">      position : VARCHAR(4)</text>
+      <text x="0" y="72">      matches_played : INT</text>
+      <text x="0" y="90">      matches_started : INT</text>
+      <text x="0" y="108">      minutes_played : INT</text>
+      <text x="0" y="126">      goals : INT (294 Total)</text>
+      <text x="0" y="144">      assists : INT</text>
+      <text x="0" y="162">      yellow_cards : INT</text>
+      <text x="0" y="180">      red_cards : INT</text>
+      <text x="0" y="198">      own_goals : INT (14 Total)</text>
+      <text x="0" y="216">      clean_sheets : INT (GK ONLY)</text>
+      <text x="0" y="234">      saves : INT (GK ONLY)</text>
+      <text x="0" y="252">      goals_conceded : INT (GK ONLY)</text>
+      <text x="0" y="270">      average_rating : FLOAT</text>
+    </g>
+  </g>
+
+  <!-- ==================== TABLE 11: MATCHES_DETAILED ==================== -->
+  <g transform="translate(650, 630)" filter="url(#erd-shadow)">
+    <rect x="0" y="0" width="280" height="260" rx="5" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+    <path d="M 0,5 Q 0,0 5,0 L 275,0 Q 280,0 280,5 L 280,28 L 0,28 Z" fill="#0891b2"/>
+    <text x="140" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">MATCHES_DETAILED (104 Rows)</text>
+    <g transform="translate(12, 45)" font-size="10" fill="#1e293b" font-family="'Consolas', monospace">
+      <text x="0" y="0" font-weight="700" fill="#0891b2">PK  match_id : INT → MATCHES</text>
+      <text x="0" y="18">    date : DATE</text>
+      <text x="0" y="36">    stage_name : VARCHAR(32)</text>
+      <text x="0" y="54">    venue_name : VARCHAR(64)</text>
+      <text x="0" y="72">    city : VARCHAR(32)</text>
+      <text x="0" y="90">    home_team : VARCHAR(64)</text>
+      <text x="0" y="108">    away_team : VARCHAR(64)</text>
+      <text x="0" y="126">    home_score : INT</text>
+      <text x="0" y="144">    away_score : INT</text>
+      <text x="0" y="162">    status : VARCHAR(16)</text>
+      <text x="0" y="180">    home_xg : DECIMAL(4,2)</text>
+      <text x="0" y="198">    away_xg : DECIMAL(4,2)</text>
+    </g>
+  </g>
+
+  <!-- ==================== TABLE 12: MATCH_PREDICTION_FEATURES ==================== -->
+  <g transform="translate(960, 680)" filter="url(#erd-shadow)">
+    <rect x="0" y="0" width="310" height="270" rx="5" fill="#ffffff" stroke="#9333ea" stroke-width="2"/>
+    <path d="M 0,5 Q 0,0 5,0 L 305,0 Q 310,0 310,5 L 310,28 L 0,28 Z" fill="#9333ea"/>
+    <text x="155" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">PREDICTION_FEATURES (104 Rows)</text>
+    <g transform="translate(12, 45)" font-size="10" fill="#1e293b" font-family="'Consolas', monospace">
+      <text x="0" y="0" font-weight="700" fill="#9333ea">PK  match_id : INT → MATCHES</text>
+      <text x="0" y="18" fill="#475569">    home_team_id, away_team_id</text>
+      <text x="0" y="36" fill="#475569">    home_elo, away_elo, elo_diff</text>
+      <text x="0" y="54" fill="#475569">    home_fifa_rank, away_fifa_rank</text>
+      <text x="0" y="72" fill="#475569">    home_squad_value_eur, away_val</text>
+      <text x="0" y="90" fill="#475569">    home_form_points, away_form</text>
+      <text x="0" y="108" fill="#475569">    venue_elevation_meters</text>
+      <text x="0" y="126" fill="#475569">    is_knockout : BOOLEAN</text>
+      <text x="0" y="144" fill="#0284c7" font-weight="700">    ... [60 Pre-Match Features Total]</text>
+      <text x="0" y="166" fill="#16a34a" font-weight="700">TARGET: match_result : VARCHAR(8)</text>
+      <text x="0" y="184" fill="#dc2626" font-style="italic">    [Post-Match Leakage Eliminated]</text>
+    </g>
+  </g>
+
+  <!-- ==================== ANALYTICAL VIEWS BANNER ==================== -->
+  <g transform="translate(50, 990)">
+    <rect x="0" y="0" width="1220" height="50" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="610" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">
+      COMPILED SQLITE ANALYTICAL VIEWS: vw_match_summaries (Denormalized Match Analytics) | vw_team_goal_summary (Tournament Goal Reconciliation)
+    </text>
+    <text x="610" y="40" text-anchor="middle" font-size="10.5" fill="#64748b">
+      Strict Referential Integrity Enforced: PRAGMA foreign_keys = ON | PRAGMA foreign_key_check = 0 Violations
+    </text>
+  </g>
+
+  <!-- Caption Footer -->
+  <text x="50" y="1080" font-size="12" fill="#475569" font-style="italic">
+    Figure 2 | Relational Entity-Relationship Diagram (ERD) Schema. Structural layout capturing primary key (PK) and foreign key (FK) constraints across all 12 normalized database tables.
+  </text>
+</svg>

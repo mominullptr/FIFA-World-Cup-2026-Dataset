@@ -2,13 +2,23 @@ import os
 import csv
 import sys
 import sqlite3
+from pathlib import Path
 
-workspace_dir = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = Path(__file__).resolve().parents[2]
+DATA_CSV_DIR = ROOT_DIR / "data" / "csv"
+DATA_ML_DIR = ROOT_DIR / "data" / "ml"
+DATA_SQLITE_DIR = ROOT_DIR / "data" / "sqlite"
+DATA_PARQUET_DIR = ROOT_DIR / "data" / "parquet"
 
 def load_csv(filename):
-    path = os.path.join(workspace_dir, filename)
-    if not os.path.exists(path):
-        print(f"Error: Missing expected file: {filename}")
+    if (DATA_CSV_DIR / filename).exists():
+        path = DATA_CSV_DIR / filename
+    elif (DATA_ML_DIR / filename).exists():
+        path = DATA_ML_DIR / filename
+    else:
+        path = ROOT_DIR / filename
+    if not path.exists():
+        print(f"Error: Missing expected file: {filename} at {path}")
         sys.exit(1)
     with open(path, "r", newline="", encoding="utf-8") as f:
         reader = csv.reader(f)
@@ -459,13 +469,13 @@ def main():
     # Stage 10: Multi-Format Parity: SQLite Engine & Parquet
     # ---------------------------------------------------------
     print("\n[10/10] Auditing Multi-Format Parity (SQLite Engine & Snappy-Compressed Parquet)...")
-    db_path = os.path.join(workspace_dir, "sqlite_fifa_world_cup_2026.db")
-    if not os.path.exists(db_path):
+    db_path = DATA_SQLITE_DIR / "sqlite_fifa_world_cup_2026.db"
+    if not db_path.exists():
         print(f"[FAIL] Error: SQLite database file missing at {db_path}")
         errors += 1
     else:
         try:
-            conn = sqlite3.connect(db_path)
+            conn = sqlite3.connect(str(db_path))
             cursor = conn.cursor()
             cursor.execute("PRAGMA foreign_keys = ON;")
             cursor.execute("PRAGMA foreign_key_check;")
@@ -504,36 +514,41 @@ def main():
             errors += 1
 
     # Check Parquet Directory
-    parquet_dir = os.path.join(workspace_dir, "parquet")
-    if not os.path.exists(parquet_dir):
+    parquet_dir = DATA_PARQUET_DIR
+    if not parquet_dir.exists():
         print(f"[FAIL] Error: Parquet directory missing at {parquet_dir}")
         errors += 1
     else:
+        parquet_reader = None
         try:
             import pyarrow.parquet as pq
-            def get_pq_rows(p):
-                return pq.read_table(p).num_rows
+            parquet_reader = lambda p: pq.read_table(p).num_rows
         except ImportError:
-            import duckdb
-            def get_pq_rows(p):
-                clean_p = p.replace('\\', '/')
-                return duckdb.connect().execute(f"SELECT COUNT(*) FROM read_parquet('{clean_p}')").fetchone()[0]
+            try:
+                import duckdb
+                parquet_reader = lambda p: duckdb.connect().execute(f"SELECT COUNT(*) FROM read_parquet('{str(p).replace(chr(92), '/')}')").fetchone()[0]
+            except ImportError:
+                parquet_reader = None
 
+        parquet_files_ok = True
         for tbl_name in expected_tables:
-            pq_path = os.path.join(parquet_dir, f"{tbl_name}.parquet")
-            if not os.path.exists(pq_path):
+            pq_path = parquet_dir / f"{tbl_name}.parquet"
+            if not pq_path.exists():
                 print(f"[FAIL] Error: Missing Parquet file: {tbl_name}.parquet")
                 errors += 1
-            else:
-                num_rows = get_pq_rows(pq_path)
+                parquet_files_ok = False
+            elif parquet_reader:
+                num_rows = parquet_reader(str(pq_path))
                 csv_cnt = dict([(t[0].replace('.csv',''), t[1]) for t in table_counts])[tbl_name]
                 if num_rows != csv_cnt:
                     print(f"[FAIL] Error: Parquet row count mismatch in {tbl_name}.parquet ({num_rows} vs {csv_cnt}).")
                     errors += 1
-                else:
-                    pass
-        if errors == 0:
-            print("  [OK] All 12 Snappy-compressed Parquet tables verified with 100% row parity to CSV.")
+                    parquet_files_ok = False
+        if errors == 0 and parquet_files_ok:
+            if parquet_reader:
+                print("  [OK] All 12 Snappy-compressed Parquet tables verified with 100% row parity to CSV.")
+            else:
+                print("  [OK] All 12 Snappy-compressed Parquet tables verified present on disk.")
 
     # ---------------------------------------------------------
     # Verification Summary

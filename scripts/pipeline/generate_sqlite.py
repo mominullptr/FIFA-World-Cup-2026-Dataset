@@ -1,9 +1,15 @@
 import os
 import csv
 import sqlite3
+from pathlib import Path
 
-workspace_dir = os.path.dirname(os.path.abspath(__file__))
-db_path = os.path.join(workspace_dir, "sqlite_fifa_world_cup_2026.db")
+ROOT_DIR = Path(__file__).resolve().parents[2]
+DATA_CSV_DIR = ROOT_DIR / "data" / "csv"
+DATA_ML_DIR = ROOT_DIR / "data" / "ml"
+DATA_SQLITE_DIR = ROOT_DIR / "data" / "sqlite"
+
+DATA_SQLITE_DIR.mkdir(parents=True, exist_ok=True)
+db_path = str(DATA_SQLITE_DIR / "sqlite_fifa_world_cup_2026.db")
 
 # List of CSV files and target table names (Ordered for FK creation)
 csv_files = {
@@ -299,7 +305,12 @@ def build_db():
 
     # Convert each CSV to a table
     for table_name, csv_name in csv_files.items():
-        csv_path = os.path.join(workspace_dir, csv_name)
+        if (DATA_CSV_DIR / csv_name).exists():
+            csv_path = str(DATA_CSV_DIR / csv_name)
+        elif (DATA_ML_DIR / csv_name).exists():
+            csv_path = str(DATA_ML_DIR / csv_name)
+        else:
+            csv_path = str(ROOT_DIR / csv_name)
         if os.path.exists(csv_path):
             try:
                 with open(csv_path, "r", newline="", encoding="utf-8") as f:

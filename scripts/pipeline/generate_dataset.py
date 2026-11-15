@@ -17,7 +17,12 @@ if sys.stdout:
 random.seed(42)
 
 # Define directories
-output_dir = os.path.dirname(os.path.abspath(__file__))
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parents[2]
+DATA_CSV_DIR = ROOT_DIR / "data" / "csv"
+DATA_CSV_DIR.mkdir(parents=True, exist_ok=True)
+output_dir = str(DATA_CSV_DIR)
 
 
 # ==========================================
@@ -959,7 +964,7 @@ real_var_reviews = [
 
 import json
 # Load authentic lineup/event overrides if available
-overrides_path = os.path.join(output_dir, "scratch", "lineup_event_overrides.json")
+overrides_path = str(ROOT_DIR / "scratch" / "lineup_event_overrides.json")
 overrides_data = {}
 if os.path.exists(overrides_path):
     try:
