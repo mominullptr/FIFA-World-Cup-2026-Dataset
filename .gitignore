@@ -2,11 +2,7 @@
 venv/
 venv_new/
 
-# Kaggle build directory
-kaggle_dist/
-
-# Local cache/credentials
-.kaggle/
+# Python cache & IDE files
 .vscode/
 *.pyc
 __pycache__/
@@ -14,24 +10,51 @@ __pycache__/
 # Deployment tools and cache directories
 deploy_kaggle.py
 deploy_hf.py
+deploy_zenodo.py
+deploy_*.py
 dataset-metadata.json
 .kaggleignore
+.kaggle/
 hf_dist/
 kaggle_dist/
 zenodo_dist/
 .puku/
 
-# Internal validation, scraper and helper scripts
+# Internal research/draft scripts, converters & figure generators
+build_publication_docx.py
+build_publication_*.py
+render_nature_figures.py
+render_*.py
+generate_figures.py
+convert_to_pdf.ps1
+*.ps1
+audit_fifa_tsg_spotcheck.py
+audit_*.py
 update_market_values.py
-generate_player_stats.py
 scratch/
 _*.py
 
-# Raw data and temporary/backup files
-SquadLists-English.pdf
+# Internal audit logs & anomalies logs
+ingestion_anomalies_log.csv
+tsg_spotcheck_audit_results.csv
+*anomalies*.csv
+*audit*.csv
+
+# Binary document formats, drafts & lock files
+*.docx
+~$*
+*.pdf
+figure*.pdf
+*.svg
+fig1_*.png
+fig2_*.png
+fig3_*.png
+
+# Temporary and backup files
 *.txt
 *.csv.bak*
 *.bak
+
 # JSON files - ignore by default but keep website and source data JSONs
 *.json
 !*predictions.json
@@ -39,9 +62,7 @@ SquadLists-English.pdf
 !real_match_details.json
 prediction_cover.png
 
-# Site verification and security-sensitive files
-generate_prediction_features.py
-validate_dataset.py
+# Internal documentation and workflows
 schema_relationships.md
 .github/
 

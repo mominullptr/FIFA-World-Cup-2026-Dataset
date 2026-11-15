@@ -61,7 +61,7 @@ Figure 1 outlines the complete end-to-end data acquisition, entity resolution, r
 
 The database was decomposed into 12 tables adhering to 3NF principles. The complete relational entity-relationship structure and foreign key relationships are depicted in Figure 2.
 
-![Figure 2](fig2_erd_diagram.png)
+![Figure 2](figure2_erd_diagram.png)
 **Figure 2 | Relational Entity-Relationship Diagram (ERD) Schema.** Structural layout capturing primary key (PK) and foreign key (FK) constraints across all 12 normalized database tables.
 
 Expected goals ($xG$), Elo rating differentials, and rolling team form were calculated using formal expressions:
@@ -164,12 +164,12 @@ Table 3 details the assertions executed across all database entities, multi-form
 
 Figure 3 demonstrates the strong empirical correlation between team expected goals ($xG$) and actual goals scored across all 208 team match performances (Pearson's $r = 0.81, p < 0.001$, $n = 208$).
 
-![Figure 3](fig2_xg_scatter.png)
+![Figure 3](figure3_xg_vs_actual_goals.png)
 **Figure 3 | Correlation between Expected Goals (xG) and actual goals scored across 208 team match performances.** Linear regression fit with identity dashed line ($y = x$) demonstrating expected goals calibration (Pearson's $r = 0.81, p < 0.001$, $n = 208$).
 
 Figure 4 presents the distribution of aggregated squad market valuations (€ Millions) across the top qualified nations by FIFA confederation.
 
-![Figure 4](fig3_team_market_values.png)
+![Figure 4](figure4_squad_value_distribution.png)
 **Figure 4 | Aggregated squad market valuations (€ Millions) for the top 15 qualified nations by FIFA confederation.** Distribution of squad market valuations highlighting economic disparities across UEFA, CONMEBOL, CONCACAF, AFC, and CAF qualified teams.
 
 ---
