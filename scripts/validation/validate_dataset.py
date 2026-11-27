@@ -9,12 +9,15 @@ DATA_CSV_DIR = ROOT_DIR / "data" / "csv"
 DATA_ML_DIR = ROOT_DIR / "data" / "ml"
 DATA_SQLITE_DIR = ROOT_DIR / "data" / "sqlite"
 DATA_PARQUET_DIR = ROOT_DIR / "data" / "parquet"
+DATA_UNIVERSAL_DIR = ROOT_DIR / "data" / "universal"
 
 def load_csv(filename):
     if (DATA_CSV_DIR / filename).exists():
         path = DATA_CSV_DIR / filename
     elif (DATA_ML_DIR / filename).exists():
         path = DATA_ML_DIR / filename
+    elif (DATA_UNIVERSAL_DIR / filename).exists():
+        path = DATA_UNIVERSAL_DIR / filename
     else:
         path = ROOT_DIR / filename
     if not path.exists():
@@ -28,10 +31,10 @@ def load_csv(filename):
 
 def main():
     print("====================================================")
-    print("FIFA World Cup 2026 Master Dataset - 10-Stage Audit")
+    print("FIFA World Cup 2026 Master Dataset v2.0 - 13-Stage Audit")
     print("====================================================\n")
 
-    # Load all 12 tables
+    # Load all 12 core tables + 2 ML matrices + 2 Universal tables
     teams_headers, teams = load_csv("teams.csv")
     venues_headers, venues = load_csv("venues.csv")
     stages_headers, stages = load_csv("tournament_stages.csv")
@@ -44,13 +47,17 @@ def main():
     ps_headers, ps_rows = load_csv("player_stats.csv")
     detailed_headers, detailed = load_csv("matches_detailed.csv")
     features_headers, features = load_csv("match_prediction_features.csv")
+    feat_x_headers, feat_x = load_csv("match_prediction_features_X.csv")
+    targets_y_headers, targets_y = load_csv("match_prediction_targets_y.csv")
+    univ_m_headers, univ_m = load_csv("fifa_wc2026_universal_matches.csv")
+    univ_p_headers, univ_p = load_csv("fifa_wc2026_universal_players.csv")
 
     errors = 0
 
     # ---------------------------------------------------------
-    # Stage 1: Row Counts across All 12 Tables
+    # Stage 1: Row Counts across All 12 Core + 2 ML + 2 Universal Tables
     # ---------------------------------------------------------
-    print("[1/10] Verifying row counts across all 12 tables...")
+    print("[1/13] Verifying row counts across all 16 tables...")
     table_counts = [
         ("teams.csv", len(teams), 48),
         ("venues.csv", len(venues), 16),
@@ -58,12 +65,16 @@ def main():
         ("referees.csv", len(referees), 28),
         ("squads_and_players.csv", len(players), 1248),
         ("matches.csv", len(matches), 104),
-        ("match_events.csv", len(events), 601),
+        ("match_events.csv", len(events), 850),
         ("match_team_stats.csv", len(stats), 208),
         ("match_lineups.csv", len(lineups), 5408),
         ("player_stats.csv", len(ps_rows), 1248),
         ("matches_detailed.csv", len(detailed), 104),
-        ("match_prediction_features.csv", len(features), 104)
+        ("match_prediction_features.csv", len(features), 104),
+        ("match_prediction_features_X.csv", len(feat_x), 104),
+        ("match_prediction_targets_y.csv", len(targets_y), 104),
+        ("fifa_wc2026_universal_matches.csv", len(univ_m), 104),
+        ("fifa_wc2026_universal_players.csv", len(univ_p), 1248),
     ]
 
     for name, actual, expected in table_counts:
@@ -74,11 +85,15 @@ def main():
             print(f"  [OK] {name}: Exactly {actual} rows verified.")
 
     # ---------------------------------------------------------
-    # Stage 2: Primary Key Uniqueness
+    # Stage 2: Primary Key Uniqueness & Zero Nulls on PKs
     # ---------------------------------------------------------
-    print("\n[2/10] Verifying primary key uniqueness...")
+    print("\n[2/13] Verifying primary key uniqueness & zero PK nulls...")
     def check_pks(rows, name, pk_idx=0):
         pks = [row[pk_idx] for row in rows]
+        null_pks = [pk for pk in pks if pk is None or str(pk).strip() == ""]
+        if null_pks:
+            print(f"[FAIL] Error: Found {len(null_pks)} NULL/empty primary keys in {name}.")
+            return 1
         if len(pks) != len(set(pks)):
             print(f"[FAIL] Error: Duplicate primary keys found in {name}.")
             return 1
@@ -95,17 +110,24 @@ def main():
     errors += check_pks(ps_rows, "player_stats.csv")
     errors += check_pks(detailed, "matches_detailed.csv")
     errors += check_pks(features, "match_prediction_features.csv")
+    errors += check_pks(feat_x, "match_prediction_features_X.csv")
+    errors += check_pks(targets_y, "match_prediction_targets_y.csv")
+    errors += check_pks(univ_m, "fifa_wc2026_universal_matches.csv")
+    errors += check_pks(univ_p, "fifa_wc2026_universal_players.csv")
 
     # Composite PK for match_team_stats (match_id, team_id)
     comp_pks = [(row[0], row[1]) for row in stats]
-    if len(comp_pks) != len(set(comp_pks)):
+    if any(str(a).strip() == "" or str(b).strip() == "" for a, b in comp_pks):
+        print("[FAIL] Error: NULL/empty composite PK in match_team_stats.csv.")
+        errors += 1
+    elif len(comp_pks) != len(set(comp_pks)):
         print("[FAIL] Error: Duplicate composite primary keys (match_id, team_id) in match_team_stats.csv.")
         errors += 1
     else:
-        print("  [OK] Composite PK (match_id, team_id) unique in match_team_stats.csv.")
+        print("  [OK] Composite PK (match_id, team_id) unique & non-null in match_team_stats.csv.")
 
     if errors == 0:
-        print("  [OK] All primary keys are unique across all 12 tables.")
+        print("  [OK] All primary keys are unique and non-null across all 16 tables.")
 
     # Sets for quick lookup
     team_ids = {row[0] for row in teams}
@@ -119,7 +141,7 @@ def main():
     # ---------------------------------------------------------
     # Stage 3: Referential Integrity (Foreign Keys)
     # ---------------------------------------------------------
-    print("\n[3/10] Verifying referential integrity (foreign keys)...")
+    print("\n[3/13] Verifying referential integrity (foreign keys)...")
     
     # Players
     for row in players:
@@ -209,7 +231,7 @@ def main():
     # ---------------------------------------------------------
     # Stage 4: Match Status and Score Logic
     # ---------------------------------------------------------
-    print("\n[4/10] Verifying match status and score logic...")
+    print("\n[4/13] Verifying match status and score logic...")
     completed_match_ids = set()
     for row in matches:
         m_id, h_score, a_score, status, h_xg, a_xg = row[0], row[7], row[8], row[11], row[13], row[14]
@@ -241,7 +263,7 @@ def main():
     # ---------------------------------------------------------
     # Stage 5: Denormalized Alignment (matches_detailed.csv)
     # ---------------------------------------------------------
-    print("\n[5/10] Verifying matches_detailed.csv alignment...")
+    print("\n[5/13] Verifying matches_detailed.csv alignment...")
     if len(detailed) != len(matches):
         print(f"[FAIL] Error: Row count mismatch in matches_detailed ({len(detailed)}) vs matches ({len(matches)}).")
         errors += 1
@@ -259,7 +281,7 @@ def main():
     # ---------------------------------------------------------
     # Stage 6: Lineup Structure and Playtime Validation
     # ---------------------------------------------------------
-    print("\n[6/10] Verifying match_lineups.csv structure and minutes...")
+    print("\n[6/13] Verifying match_lineups.csv structure and minutes...")
     for m_id in completed_match_ids:
         match_row = [m for m in matches if m[0] == m_id][0]
         home_team_id, away_team_id = match_row[5], match_row[6]
@@ -291,7 +313,8 @@ def main():
     # ---------------------------------------------------------
     # Stage 7: Tactical Stat Bounds (match_team_stats.csv)
     # ---------------------------------------------------------
-    print("\n[7/10] Verifying match_team_stats.csv...")
+    print("\n[7/13] Verifying match_team_stats.csv...")
+    pos_idx = stats_headers.index("possession_pct")
     match_stats_map = {}
     for row in stats:
         s_mid, s_tid = row[0], row[1]
@@ -304,7 +327,7 @@ def main():
         
         try:
             m_id_int = int(s_mid)
-            pos_pct = int(row[2]) if row[2] != "" else None
+            pos_pct = int(float(row[pos_idx])) if row[pos_idx] != "" else None
             match_stats_map.setdefault(m_id_int, []).append(pos_pct)
         except ValueError:
             pass
@@ -327,14 +350,24 @@ def main():
     # ---------------------------------------------------------
     # Stage 8: Goal Reconciliation & Player Stats Alignment
     # ---------------------------------------------------------
-    print("\n[8/10] Verifying Goal Reconciliation and player_stats.csv...")
+    print("\n[8/13] Verifying Goal Reconciliation and player_stats.csv...")
     player_positions = {row[0]: row[3] for row in players}
+    idx_ps_goals = ps_headers.index("goals")
+    idx_ps_assists = ps_headers.index("assists")
+    idx_ps_yc = ps_headers.index("yellow_cards")
+    idx_ps_2y = ps_headers.index("second_yellow_cards")
+    idx_ps_rc = ps_headers.index("red_cards")
+    idx_ps_og = ps_headers.index("own_goals")
+    idx_ps_cs = ps_headers.index("clean_sheets")
+    idx_ps_saves = ps_headers.index("saves")
+    idx_ps_conc = ps_headers.index("goals_conceded")
+
     for row in ps_rows:
         pid = row[0]
         pos = player_positions.get(pid, "")
-        saves_val = row[16]
-        conceded_val = row[17]
-        cs_val = row[15]
+        saves_val = row[idx_ps_saves]
+        conceded_val = row[idx_ps_conc]
+        cs_val = row[idx_ps_cs]
 
         if pos != "GK":
             if saves_val != "" or conceded_val != "" or cs_val != "":
@@ -344,7 +377,7 @@ def main():
             if saves_val == "" or conceded_val == "" or cs_val == "":
                 print(f"[FAIL] Error: Goalkeeper {pid} has NULL goalkeeper statistics.")
                 errors += 1
-            gk_goals_val = int(row[7]) if row[7] != "" else 0
+            gk_goals_val = int(row[idx_ps_goals]) if row[idx_ps_goals] != "" else 0
             if gk_goals_val > 0:
                 print(f"[FAIL] Error: Goalkeeper {pid} has non-zero goals ({gk_goals_val}).")
                 errors += 1
@@ -365,7 +398,7 @@ def main():
         elif e_type == 'Own Goal':
             total_ev_ogs += 1
 
-        ev_counts.setdefault(e_pid, {"Goal": 0, "Own Goal": 0, "Assist": 0, "Yellow Card": 0, "Red Card": 0})
+        ev_counts.setdefault(e_pid, {"Goal": 0, "Own Goal": 0, "Assist": 0, "Yellow Card": 0, "Second Yellow Card": 0, "Red Card": 0})
         if e_type in ev_counts[e_pid]:
             ev_counts[e_pid][e_type] += 1
 
@@ -387,13 +420,15 @@ def main():
             print(f"[FAIL] Error: Player {pid} has events but does not exist in player_stats.csv.")
             errors += 1
             continue
-        ps_goals = int(ps_row[7]) if ps_row[7] != "" else 0
-        ps_assists = int(ps_row[8]) if ps_row[8] != "" else 0
-        ps_yellows = int(ps_row[11]) if ps_row[11] != "" else 0
-        ps_reds = int(ps_row[12]) if ps_row[12] != "" else 0
-        ps_ogs = int(ps_row[14]) if ps_row[14] != "" else 0
+        ps_goals = int(ps_row[idx_ps_goals]) if ps_row[idx_ps_goals] != "" else 0
+        ps_assists = int(ps_row[idx_ps_assists]) if ps_row[idx_ps_assists] != "" else 0
+        ps_yellows = int(ps_row[idx_ps_yc]) if ps_row[idx_ps_yc] != "" else 0
+        ps_2y = int(ps_row[idx_ps_2y]) if ps_row[idx_ps_2y] != "" else 0
+        ps_reds = int(ps_row[idx_ps_rc]) if ps_row[idx_ps_rc] != "" else 0
+        ps_ogs = int(ps_row[idx_ps_og]) if ps_row[idx_ps_og] != "" else 0
+        ev_total_reds = counts["Red Card"] + counts["Second Yellow Card"]
 
-        if ps_goals != counts["Goal"] or ps_ogs != counts["Own Goal"] or ps_assists != counts["Assist"] or ps_yellows != counts["Yellow Card"] or ps_reds != counts["Red Card"]:
+        if ps_goals != counts["Goal"] or ps_ogs != counts["Own Goal"] or ps_assists != counts["Assist"] or ps_yellows != counts["Yellow Card"] or ps_2y != counts["Second Yellow Card"] or ps_reds != ev_total_reds:
             print(f"[FAIL] Error: Discrepancy in player stats for player_id {pid}.")
             errors += 1
 
@@ -436,7 +471,7 @@ def main():
     # ---------------------------------------------------------
     # Stage 9: Goalkeeper Constraints & Referee Neutrality
     # ---------------------------------------------------------
-    print("\n[9/10] Verifying referee nationality neutrality and referee assignments...")
+    print("\n[9/13] Verifying referee nationality neutrality and referee assignments...")
     referee_map = {row[0]: (row[1], row[2]) for row in referees}
     team_name_map = {row[0]: row[1] for row in teams}
     assigned_ref_ids = set()
@@ -468,7 +503,7 @@ def main():
     # ---------------------------------------------------------
     # Stage 10: Multi-Format Parity: SQLite Engine & Parquet
     # ---------------------------------------------------------
-    print("\n[10/10] Auditing Multi-Format Parity (SQLite Engine & Snappy-Compressed Parquet)...")
+    print("\n[10/13] Auditing Multi-Format Parity (SQLite Engine & Snappy-Compressed Parquet)...")
     db_path = DATA_SQLITE_DIR / "sqlite_fifa_world_cup_2026.db"
     if not db_path.exists():
         print(f"[FAIL] Error: SQLite database file missing at {db_path}")
@@ -550,20 +585,131 @@ def main():
             else:
                 print("  [OK] All 12 Snappy-compressed Parquet tables verified present on disk.")
 
+        # Check Universal & ML Parquet files
+        extra_parquets = [
+            (parquet_dir / "match_prediction_features_X.parquet", len(feat_x), "match_prediction_features_X.parquet"),
+            (parquet_dir / "match_prediction_targets_y.parquet", len(targets_y), "match_prediction_targets_y.parquet"),
+            (DATA_UNIVERSAL_DIR / "fifa_wc2026_universal_matches.parquet", len(univ_m), "fifa_wc2026_universal_matches.parquet"),
+            (DATA_UNIVERSAL_DIR / "fifa_wc2026_universal_players.parquet", len(univ_p), "fifa_wc2026_universal_players.parquet"),
+        ]
+        for pq_p, exp_cnt, lbl in extra_parquets:
+            if not pq_p.exists():
+                print(f"[FAIL] Error: Missing Parquet file: {lbl}")
+                errors += 1
+            elif parquet_reader:
+                rc = parquet_reader(str(pq_p))
+                if rc != exp_cnt:
+                    print(f"[FAIL] Error: Parquet row count mismatch in {lbl} ({rc} vs {exp_cnt}).")
+                    errors += 1
+        if errors == 0:
+            print("  [OK] ML matrices and Universal Master Parquet exports verified with 100% row parity to CSV.")
+
+    # ---------------------------------------------------------
+    # Stage 11: Strict 5-Way Mathematical Parity
+    # ---------------------------------------------------------
+    print("\n[11/13] Auditing 5-Way Mathematical Parity...")
+    def sum_col(hdrs, rows, col_name):
+        idx = hdrs.index(col_name)
+        return sum(int(float(r[idx])) if r[idx] != "" else 0 for r in rows)
+
+    ev_type_counts = {}
+    for r in events:
+        ev_type_counts[r[3]] = ev_type_counts.get(r[3], 0) + 1
+
+    ev_goals = ev_type_counts.get("Goal", 0)
+    ev_ogs = ev_type_counts.get("Own Goal", 0)
+    ev_assists = ev_type_counts.get("Assist", 0)
+    ev_yc = ev_type_counts.get("Yellow Card", 0)
+    ev_2y = ev_type_counts.get("Second Yellow Card", 0)
+    ev_rc_total = ev_type_counts.get("Red Card", 0) + ev_2y
+    lu_mins = sum_col(lineups_headers, lineups, "minutes_played")
+
+    parity_checks = [
+        ("Goals", ev_goals, sum_col(ps_headers, ps_rows, "goals"), sum_col(stats_headers, stats, "goals"), sum_col(univ_m_headers, univ_m, "total_goals"), sum_col(univ_p_headers, univ_p, "goals"), 294),
+        ("Own Goals", ev_ogs, sum_col(ps_headers, ps_rows, "own_goals"), sum_col(stats_headers, stats, "own_goals"), sum_col(univ_m_headers, univ_m, "total_own_goals"), sum_col(univ_p_headers, univ_p, "own_goals"), 14),
+        ("Assists", ev_assists, sum_col(ps_headers, ps_rows, "assists"), sum_col(stats_headers, stats, "assists"), sum_col(univ_m_headers, univ_m, "total_assists"), sum_col(univ_p_headers, univ_p, "assists"), 204),
+        ("Yellow Cards", ev_yc, sum_col(ps_headers, ps_rows, "yellow_cards"), sum_col(stats_headers, stats, "yellow_cards"), sum_col(univ_m_headers, univ_m, "total_yellow_cards"), sum_col(univ_p_headers, univ_p, "yellow_cards"), 268),
+        ("Second Yellows", ev_2y, sum_col(ps_headers, ps_rows, "second_yellow_cards"), sum_col(stats_headers, stats, "second_yellow_cards"), sum_col(univ_m_headers, univ_m, "total_second_yellow_cards"), sum_col(univ_p_headers, univ_p, "second_yellow_cards"), 2),
+        ("Red Dismissals", ev_rc_total, sum_col(ps_headers, ps_rows, "red_cards"), sum_col(stats_headers, stats, "red_cards"), sum_col(univ_m_headers, univ_m, "total_red_cards"), sum_col(univ_p_headers, univ_p, "red_cards"), 15),
+        ("Minutes Played", lu_mins, sum_col(ps_headers, ps_rows, "minutes_played"), sum_col(stats_headers, stats, "minutes_played"), sum_col(univ_m_headers, univ_m, "total_minutes_played"), sum_col(univ_p_headers, univ_p, "minutes_played"), 211797),
+    ]
+
+    for metric, v_ev, v_ps, v_ts, v_um, v_up, expected_val in parity_checks:
+        if not (v_ev == v_ps == v_ts == v_um == v_up == expected_val):
+            print(f"[FAIL] 5-Way Parity Violation on {metric}: events/lineups={v_ev}, player_stats={v_ps}, match_team_stats={v_ts}, univ_matches={v_um}, univ_players={v_up} (expected {expected_val}).")
+            errors += 1
+        else:
+            print(f"  [OK] {metric:15s}: {v_ev:6d} == {v_ps:6d} == {v_ts:6d} == {v_um:6d} == {v_up:6d} (100% Parity)")
+
+    # ---------------------------------------------------------
+    # Stage 12: ML Feature Matrix Zero-Leakage Isolation
+    # ---------------------------------------------------------
+    print("\n[12/13] Verifying ML Feature Matrix Zero-Leakage Isolation...")
+    forbidden_in_X = {"home_score", "away_score", "home_xg", "away_xg", "result_type", "match_result", "player_of_the_match_id"}
+    leaked = forbidden_in_X & set(feat_x_headers)
+    if leaked:
+        print(f"[FAIL] Error: Target leakage detected in match_prediction_features_X.csv: {leaked}")
+        errors += 1
+    else:
+        print(f"  [OK] match_prediction_features_X.csv ({len(feat_x_headers)} cols) verified 100% zero-leakage.")
+
+    # ---------------------------------------------------------
+    # Stage 13: Internet-Verified Ground-Truth Benchmarks
+    # ---------------------------------------------------------
+    print("\n[13/13] Verifying Internet-Audited FIFA/Wikipedia Benchmarks...")
+    m104 = match_map["104"]
+    m103 = match_map["103"]
+    if (m104[7], m104[8], m104[12]) != ("1", "0", "AET"):
+        print(f"[FAIL] Match 104 Final mismatch: {m104[7]}-{m104[8]} ({m104[12]})")
+        errors += 1
+    if (m103[7], m103[8], m103[12]) != ("4", "6", "Regular"):
+        print(f"[FAIL] Match 103 Third-Place mismatch: {m103[7]}-{m103[8]} ({m103[12]})")
+        errors += 1
+
+    ps_by_id = {int(r[0]): r for r in ps_rows}
+    benchmarks = [
+        ("Kylian Mbappe Goals", int(ps_by_id[842][idx_ps_goals]), 10),
+        ("Lionel Messi Goals", int(ps_by_id[946][idx_ps_goals]), 8),
+        ("Jude Bellingham Goals", int(ps_by_id[1154][idx_ps_goals]), 7),
+        ("Erling Haaland Goals", int(ps_by_id[919][idx_ps_goals]), 7),
+        ("Ousmane Dembele Goals", int(ps_by_id[839][idx_ps_goals]), 6),
+        ("Unai Simon Clean Sheets", int(ps_by_id[751][idx_ps_cs]), 7),
+        ("Issa Diop Yellow Cards", int(ps_by_id[248][idx_ps_yc]), 3),
+    ]
+    for label, actual, exp in benchmarks:
+        if actual != exp:
+            print(f"[FAIL] Benchmark mismatch on {label}: got {actual}, expected {exp}")
+            errors += 1
+        else:
+            print(f"  [OK] {label}: {actual}")
+
+    ts_tid_idx = stats_headers.index("team_id")
+    ts_yc_idx = stats_headers.index("yellow_cards")
+    team_yc_totals = {}
+    for r in stats:
+        tid = int(r[ts_tid_idx])
+        team_yc_totals[tid] = team_yc_totals.get(tid, 0) + int(r[ts_yc_idx])
+    for tid, tname, exp_yc in [(37, "Argentina", 14), (26, "Egypt", 12), (5, "Canada", 11), (14, "Paraguay", 9), (9, "Brazil", 8), (45, "England", 8)]:
+        if team_yc_totals.get(tid, 0) != exp_yc:
+            print(f"[FAIL] Team YC benchmark mismatch for {tname}: got {team_yc_totals.get(tid, 0)}, expected {exp_yc}")
+            errors += 1
+        else:
+            print(f"  [OK] {tname} Yellow Cards: {exp_yc}")
+
     # ---------------------------------------------------------
     # Verification Summary
     # ---------------------------------------------------------
     print("\n----------------------------------------------------")
     print("Automated Relational Integrity Verification Summary:")
     print("----------------------------------------------------")
-    print(f"  - Entities Verified: 48 Teams | 16 Venues | 28 Referees | 1248 Players | 104 Matches | 5408 Lineups | 601 Events")
-    print(f"  - Multi-Format Parity: 100% across CSV, Snappy Parquet, and SQLite")
+    print(f"  - Entities Verified: 48 Teams | 16 Venues | 28 Referees | 1248 Players | 104 Matches | 5408 Lineups | {len(events)} Events")
+    print(f"  - Multi-Format Parity: 100% across CSV, Snappy Parquet, SQLite, and Universal Exports")
     print(f"  - Foreign Key References: 0 orphaned keys (PRAGMA foreign_key_check = 0)")
-    print(f"  - Goal Reconciliation: 294 + 14 = 308 tournament goals 100% balanced")
+    print(f"  - 5-Way Event & Lineup Parity: 294 Goals | 14 Own Goals | 204 Assists | 268 Yellow Cards | 2 Second Yellows | 15 Red Dismissals | 211,797 Minutes")
     print(f"  - Schema Integrity Errors Identified: {errors}")
 
     if errors == 0:
-        print("\n[COMPLETE] SUCCESS: The dataset passed all 10 relational integrity and database engine constraints!")
+        print("\n[COMPLETE] SUCCESS: The dataset passed all 13 relational integrity, 5-way parity, and internet benchmark constraints!")
         sys.exit(0)
     else:
         print(f"\n[COMPLETE] FAILED: Found {errors} database constraint violations.")

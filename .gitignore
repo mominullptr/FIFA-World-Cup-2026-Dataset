@@ -16,6 +16,10 @@ zenodo_dist/
 .puku/
 
 # Scratch & local temporary files
+_backup_v1/
+_backup_v2/
+data/raw_cache/
+data/internet_audit_cache/
 scratch/
 _*.py
 *.ps1
@@ -32,19 +36,34 @@ fig1_*.png
 fig2_*.png
 fig3_*.png
 
-# JSON files - ignore arbitrary JSON but allow core data & web JSONs
+# JSON files - ignore arbitrary JSON but allow core data JSONs
 *.json
-!*predictions.json
-!*fifa-world-cup.json
 !data/csv/real_match_details.json
 !real_match_details.json
 !scripts/analysis/benchmark_results.json
 
-# Internal workflows
+# Internal workflows & overnight summary
 .github/
+MORNING_SUMMARY_V2.md
 
-# Allow robots.txt even though *.txt is ignored
+# Website / GitHub Pages files (keep docs/*.md and assets/figures/)
+index.html
+robots.txt
+sitemap.xml
+docs/index.html
+docs/*.html
+docs/*.xml
+docs/robots.txt
+docs/assets/
+docs/matches.csv
+docs/matches_detailed.csv
+docs/sqlite_fifa_world_cup_2026.db
+assets/*.js
+assets/*.css
+assets/*.mp4
+assets/*.png
+assets/*.webp
+
+# Ignore *.txt except requirements.txt
 *.txt
-!robots.txt
-!docs/robots.txt
 !requirements.txt

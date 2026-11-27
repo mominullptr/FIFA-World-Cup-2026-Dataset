@@ -208,7 +208,7 @@ erDiagram
 * **Composite Primary Key / Foreign Keys**:
   * `match_id` $\rightarrow$ `matches.match_id`
   * `team_id` $\rightarrow$ `teams.team_id`
-* *Note: Each match contains exactly 2 rows in this table (one row for the home team's stats, and one for the away team's stats).*
+* *Note: Each match contains exactly 2 rows in this table (one row for the home team's stats, and one for the away team's stats). In `v2.0`, this table includes exact event and lineup aggregations (`goals`, `own_goals`, `goals_for`, `goals_against`, `assists`, `yellow_cards`, `red_cards`, `minutes_played`) enforcing strict 3-way mathematical parity with `match_events.csv` and `player_stats.csv`.*
 
 ### 10. `player_stats.csv`
 * **Primary / Foreign Key**: `player_id` $\rightarrow$ `squads_and_players.player_id` (One-to-One relationship)
@@ -248,3 +248,7 @@ When importing this dataset into **Power BI** or building a relational database 
 
 ### **4. Understanding `match_prediction_features.csv`**
 * Similar to `matches_detailed.csv`, `match_prediction_features.csv` is a flat, denormalized spreadsheet designed specifically for **Machine Learning modeling** (training classifiers, predicting match outcomes, xG regression, etc.). It should **not** be joined to the core transactional relational model.
+
+### **5. Universal Master Exports (`data/universal/`)**
+* **`fifa_wc2026_universal_matches.csv` / `.parquet`** (104 rows $\times$ 77 columns): Single-table denormalized match master export combining `matches`, `tournament_stages`, `venues`, `referees`, `teams`, `match_team_stats`, and exact verified card/goal/assist/minute totals (`total_yellow_cards = 273`, `total_red_cards = 15`, `total_goals = 294`, `total_own_goals = 14`, `total_assists = 204`, `total_minutes_played = 211,797`).
+* **`fifa_wc2026_universal_players.csv` / `.parquet`** (1,248 rows $\times$ 34 columns): Single-table denormalized player master export combining `squads_and_players`, `teams`, and `player_stats` for zero-join SQL, R (`sqldf`), and Python analysis.

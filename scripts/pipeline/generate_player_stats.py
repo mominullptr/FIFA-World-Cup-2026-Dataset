@@ -257,7 +257,7 @@ def main():
     headers = [
         "player_id", "player_name", "team_id", "position", "matches_played", "matches_started",
         "minutes_played", "goals", "assists", "shots", "shots_on_target",
-        "yellow_cards", "red_cards", "penalty_goals", "own_goals",
+        "yellow_cards", "second_yellow_cards", "red_cards", "penalty_goals", "own_goals",
         "clean_sheets", "saves", "goals_conceded", "average_rating",
         "data_source", "last_verified"
     ]
@@ -278,7 +278,8 @@ def main():
         # Get events details
         p_events = events_by_player.get(pid, [])
         yellows = sum(1 for item in p_events if item[1] == "Yellow Card")
-        reds = sum(1 for item in p_events if item[1] == "Red Card")
+        second_yellows = sum(1 for item in p_events if item[1] == "Second Yellow Card")
+        reds = sum(1 for item in p_events if item[1] in ("Red Card", "Second Yellow Card"))
         assists = sum(1 for item in p_events if item[1] == "Assist")
         goals = sum(1 for item in p_events if item[1] == "Goal")
         ogs = sum(1 for item in p_events if item[1] == "Own Goal")
@@ -326,6 +327,7 @@ def main():
             "shots": "",
             "shots_on_target": "",
             "yellow_cards": yellows,
+            "second_yellow_cards": second_yellows,
             "red_cards": reds,
             "penalty_goals": pens_scored,
             "own_goals": ogs,

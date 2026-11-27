@@ -94,7 +94,7 @@ match_id,home_score,away_score,result_type,home_xg,away_xg,match_result
 93,0,1,Regular,0.85,1.42,A
 94,1,4,Regular,1.05,2.3,A
 95,3,2,Regular,2.15,1.1,H
-96,0,0,Regular,0.7,0.85,D
+96,0,0,Penalties,1.15,1.46,D
 97,2,0,Regular,1.8,0.45,H
 98,2,1,Regular,1.9,1.15,H
 99,1,2,AET,0.77,0.96,A

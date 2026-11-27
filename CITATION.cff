@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this dataset in your research, please cite our Research Square Data Descriptor preprint (under review at Scientific Data) below so your citation is indexed on Google Scholar."
 title: "The FIFA World Cup 2026 Master Dataset: A Normalized 3NF Relational Benchmark of the Expanded 48-Team International Football Tournament"
-version: 1.0.0
-date-released: 2026-08-24
+version: 2.0.0
+date-released: 2026-11-26
 authors:
   - family-names: "Islam"
     given-names: "MD Mominul"

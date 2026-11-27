@@ -68,7 +68,7 @@ player_id,team_id,player_name,position,club_team,market_value_eur,caps,date_of_b
 67,3,Moonhwan Kim,DEF,Daejeon Hana Citizen FC,750000,36,1995-08-01,173,0
 68,3,Jinseob Park,DEF,Zhejiang FC,1000000,15,1995-10-23,183,1
 69,3,Junho Bae,MID,Stoke City FC,4000000,13,2003-08-21,180,2
-70,3,Hyeongyu Oh,FWD,Be ş ikta ş  JK,15000000,28,2001-04-12,183,7
+70,3,Hyeongyu Oh,FWD,Beşiktaş JK,15000000,28,2001-04-12,183,7
 71,3,Kangin Lee,MID,Paris Saint-Germain,28000000,48,2001-02-19,174,10
 72,3,Hyunjun Yang,MID,Celtic FC,5000000,9,2002-05-25,179,0
 73,3,Hyeonwoo Jo,GK,Ulsan HD,650000,48,1991-09-25,189,0
@@ -77,12 +77,12 @@ player_id,team_id,player_name,position,club_team,market_value_eur,caps,date_of_b
 76,3,Jingyu Kim,MID,Jeonbuk Hyundai Motors FC,1200000,23,1997-02-24,177,3
 77,3,Jisung Eom,MID,Swansea City AFC,1800000,10,2002-05-09,177,2
 78,3,Donggyeong Lee,MID,Ulsan HD,1600000,18,1997-09-20,175,4
-79,4,Mat ě j Kovar,GK,PSV Eindhoven,3745909,21,2000-05-17,196,0
+79,4,Matěj Kovář,GK,PSV Eindhoven,3745909,21,2000-05-17,196,0
 80,4,David Zima,DEF,SK Slavia Praha,7000000,25,2000-11-08,190,1
 81,4,Tomáš Holes,DEF,SK Slavia Praha,1000000,41,1993-03-31,180,2
 82,4,Robin Hranac,DEF,TSG Hoffenheim,10000000,15,2000-01-29,189,1
 83,4,Vladimír Coufal,DEF,TSG Hoffenheim,2500000,63,1992-08-22,175,2
-84,4,ě pán Chaloupek,DEF,SK Slavia Praha,8333277,6,2003-03-08,188,0
+84,4,Štěpán Chaloupek,DEF,SK Slavia Praha,8333277,6,2003-03-08,188,0
 85,4,Ladislav Krejci,DEF,Wolverhampton Wanderers FC,22000000,28,1999-04-20,191,6
 86,4,Vladimír Darida,MID,FC Hradec Králové,375000,79,1990-08-08,172,8
 87,4,Adam Hlozek,FWD,TSG Hoffenheim,10000000,44,2002-07-25,188,5
@@ -92,7 +92,7 @@ player_id,team_id,player_name,position,club_team,market_value_eur,caps,date_of_b
 91,4,Mojmír Chytil,FWD,SK Slavia Praha,4000000,23,1999-04-29,187,6
 92,4,David Jurasek,DEF,SK Slavia Praha,5000000,18,2000-08-07,183,1
 93,4,Pavel Sulc,FWD,Olympique Lyonnais,20000000,22,2000-12-29,177,5
-94,4,Jind ř ich Stanek,GK,SK Slavia Praha,6887644,14,1996-04-27,192,0
+94,4,Jindřich Staněk,GK,SK Slavia Praha,6887644,14,1996-04-27,192,0
 95,4,Lukáš Provod,MID,SK Slavia Praha,8000000,39,1996-10-23,191,3
 96,4,Michal Sadilek,MID,SK Slavia Praha,8000000,36,1999-05-31,169,1
 97,4,Tomáš Chory,FWD,SK Slavia Praha,2700000,23,1995-01-26,199,7
@@ -170,7 +170,7 @@ player_id,team_id,player_name,position,club_team,market_value_eur,caps,date_of_b
 169,7,Mohamed Ayoub Aloui,DEF,Al Gharafa SC,3461985,8,2005-03-11,181,0
 170,7,Elamin Homam,DEF,Cultural Leonesa,6588938,77,1999-08-25,188,3
 171,7,Abdurisag Yusuf Abdurisag,FWD,Al Wakrah SC,6554586,45,1999-08-06,171,3
-172,7,KHOUKHIBoualem Boualem,DEF,Al Sadd SC,4032215,129,1990-07-09,185,21
+172,7,Boualem Khoukhi,DEF,Al Sadd SC,4032215,129,1990-07-09,185,21
 173,7,Mohamed Ahmed Alganehi,MID,Al Gharafa SC,3865289,15,2000-09-22,175,1
 174,7,Hussain Sultan,DEF,Al Duhail SC,6687129,20,1996-04-07,178,0
 175,7,Ali Zainelabdeen Almoez,FWD,Al Duhail SC,4569800,128,1996-08-19,180,58
@@ -210,27 +210,27 @@ player_id,team_id,player_name,position,club_team,market_value_eur,caps,date_of_b
 209,9,Ramsés Alisson,GK,Liverpool FC,34947424,79,1992-10-02,193,0
 210,9,José Ederson Silva,MID,Atalanta Bergamo,28183265,3,1999-07-07,184,0
 211,9,Gabriel Gabriel Magalhaes,DEF,Arsenal FC,35255847,18,1997-12-19,190,1
-212,9,MARQUINHOSMarcos,DEF,Paris Saint-Germain,28000000,106,1994-05-14,183,7
+212,9,Marquinhos,DEF,Paris Saint-Germain,28000000,106,1994-05-14,183,7
 213,9,Henrique,MID,Manchester United FC,19055262,87,1992-02-23,185,9
 214,9,Sandro Alex,DEF,CR Flamengo,33387037,45,1991-01-26,180,2
 215,9,José Vinicius,FWD,Real Madrid C. F.,14812332,50,2000-07-12,176,10
-216,9,GUIMARAESBruno Bruno,MID,Newcastle United FC,46789953,44,1997-11-16,182,3
+216,9,Bruno Guimarães,MID,Newcastle United FC,46789953,44,1997-11-16,182,3
 217,9,Matheus Matheus Cunha,FWD,Manchester United FC,50776605,24,1999-05-27,183,1
 218,9,Neymar Neymar Jr,FWD,Santos FC,8000000,128,1992-02-05,175,79
 219,9,Raphael Raphinha,FWD,FC Barcelona,70000000,40,1996-12-14,176,11
 220,9,Weverton Weverton,GK,Grêmio FBPA,42423364,11,1987-12-13,189,0
 221,9,Luiz Danilo,DEF,CR Flamengo,22718179,71,1991-07-15,184,1
 222,9,Bremer Bremer,DEF,Juventus FC,43652307,8,1997-03-18,188,1
-223,9,PEREIRALeonardo Leo,DEF,CR Flamengo,26118600,4,1996-01-31,189,0
+223,9,Léo Pereira,DEF,CR Flamengo,26118600,4,1996-01-31,189,0
 224,9,Douglas Douglas Santos,DEF,FC Zenit St. Petersburg,15586988,8,1994-03-22,173,0
 225,9,Henrique Fabinho,MID,Al Ittihad,40560501,34,1993-10-23,188,0
 226,9,Danilo Danilo Santos,MID,Botafogo,32082648,5,2001-04-29,177,2
 227,9,Felipe Endrick,FWD,Olympique Lyonnais,40000000,17,2006-07-21,172,4
 228,9,Lucas Lucas Paqueta,MID,CR Flamengo,49178835,64,1997-08-27,183,13
 229,9,Henrique André Luiz,FWD,FC Zenit St. Petersburg,33839304,16,2001-01-02,182,2
-230,9,MARTINELLIGabriel Gabriel,FWD,Arsenal FC,40754816,23,2001-06-18,178,4
+230,9,Gabriel Martinelli,FWD,Arsenal FC,40754816,23,2001-06-18,178,4
 231,9,Ederson Ederson,GK,Fenerbahçe SK,46623295,32,1993-08-17,188,0
-232,9,IBANEZRoger Roger,DEF,Al Ahli FC,24113577,8,1998-11-23,186,0
+232,9,Roger Ibañez,DEF,Al Ahli FC,24113577,8,1998-11-23,186,0
 233,9,Thiago Igor Thiago,FWD,Brentford FC,39870944,5,2001-06-26,190,2
 234,9,Vitor Rayan,FWD,AFC Bournemouth,26501330,2,2006-08-03,187,1
 235,10,Yassine Bounou,GK,Al Hilal SC,3000000,91,1991-04-05,192,0
@@ -392,9 +392,9 @@ player_id,team_id,player_name,position,club_team,market_value_eur,caps,date_of_b
 391,16,Fehmi Mert Gunok,GK,Fenerbahçe SK,500000,37,1989-03-01,196,0
 392,16,Mehmet Zeki Celik,DEF,AS Roma,14000000,62,1997-02-17,180,3
 393,16,Merih Demiral,DEF,Al Ahli FC,12000000,64,1998-03-05,190,6
-394,16,Ça ğ lar Soyuncu,DEF,Fenerbahçe SK,14812148,60,1996-05-23,185,2
+394,16,Çağlar Söyüncü,DEF,Fenerbahçe SK,14812148,60,1996-05-23,185,2
 395,16,Salih Ozcan,MID,Borussia Dortmund,3500000,31,1998-01-11,182,1
-396,16,Orkun Kokcu,MID,Be ş ikta ş  JK,25000000,51,2000-12-29,175,4
+396,16,Orkun Kokcu,MID,Beşiktaş JK,25000000,51,2000-12-29,175,4
 397,16,Muhammed Kerem Akturkoglu,FWD,Fenerbahçe SK,20000000,53,1998-10-21,172,15
 398,16,Arda Guler,FWD,Real Madrid C. F.,90000000,31,2005-02-25,175,6
 399,16,Deniz Daniel Gul,FWD,FC Porto,5000000,9,2004-07-02,192,2
@@ -404,12 +404,12 @@ player_id,team_id,player_name,position,club_team,market_value_eur,caps,date_of_b
 403,16,Evren Eren Elmali,DEF,Galatasaray SK,5000000,23,2000-07-07,181,0
 404,16,Abdülker Bardakci,DEF,Galatasaray SK,4748975,28,1994-09-07,185,2
 405,16,Ozan Muhammed Kabak,DEF,TSG Hoffenheim,15000000,30,2000-03-25,187,2
-406,16,Ismailİsma Yuksek,MID,Fenerbahçe SK,8513692,33,1999-01-26,183,1
+406,16,İsmail Yüksek,MID,Fenerbahçe SK,8513692,33,1999-01-26,183,1
 407,16,Can İrfan Kahveci,FWD,Kasımpa ş a SK,11191281,47,1995-07-15,180,6
 408,16,Mert Muldur,DEF,Fenerbahçe SK,7000000,46,1999-04-03,184,3
 409,16,Yunus Akgun,FWD,Galatasaray SK,18000000,20,2000-07-07,173,4
 410,16,Ferdi Erenay Kadioglu,DEF,Brighton & Hove Albion FC,35000000,31,1999-10-07,174,2
-411,16,Barı ş Alper Yilmaz,FWD,Galatasaray SK,6205279,36,2000-05-23,186,4
+411,16,Barış Alper Yılmaz,FWD,Galatasaray SK,6205279,36,2000-05-23,186,4
 412,16,Kaan Ayhan,MID,Galatasaray SK,1500000,73,1994-11-10,185,5
 413,16,Ugurcan Cakir,GK,Galatasaray SK,15000000,40,1996-04-05,191,0
 414,16,Oguz Aydin,FWD,Fenerbahçe SK,7000000,11,2000-10-27,183,0
@@ -486,7 +486,7 @@ player_id,team_id,player_name,position,club_team,market_value_eur,caps,date_of_b
 485,19,Guela Maho-Lewis Doue,DEF,RC Strasbourg,20000000,21,2002-10-17,187,3
 486,19,Ibrahim Sangare,MID,Nottingham Forest FC,20000000,56,1997-12-02,191,11
 487,19,Nicolas Pepe,FWD,Villarreal CF,6000000,57,1995-05-29,183,12
-488,19,Emmanuel Elysee Djedje Agbadou,DEF,Be ş ikta ş  JK,3641636,22,1997-06-17,185,2
+488,19,Emmanuel Elysee Djedje Agbadou,DEF,Beşiktaş JK,3641636,22,1997-06-17,185,2
 489,19,Obite Evan Ndicka,DEF,AS Roma,35000000,29,1999-08-20,192,0
 490,19,Evann Ludovic Vidjannagni Guessand,FWD,Crystal Palace FC,25000000,21,2001-07-01,188,4
 491,19,Alban-Marc Lafont,GK,Panathinaikos FC,3000000,4,1999-01-23,196,0
@@ -761,23 +761,23 @@ player_id,team_id,player_name,position,club_team,market_value_eur,caps,date_of_b
 760,30,Lenini Kevin Pina,MID,FC Krasnodar,2359912,32,1997-01-27,177,3
 761,30,Eduardo Jovane,MID,CF Estrela Da Amadora,2818590,30,1998-06-14,174,3
 762,30,Paulo Joao Paulo,MID,FC FCSB,6534349,42,1998-05-26,180,1
-763,30,BENCHIMOLGilson Gilson,FWD,FC Akron Tolyatti,4816424,21,2001-12-29,187,6
+763,30,Gilson Benchimol,FWD,FC Akron Tolyatti,4816424,21,2001-12-29,187,6
 764,30,Gregory Jamiro Monteiro,MID,PEC Zwolle,6722740,56,1993-11-23,175,5
-765,30,RODRIGUESGarry Garry,MID,Apollon Limassol,1851678,61,1990-11-27,173,10
+765,30,Garry Rodrigues,MID,Apollon Limassol,1851678,61,1990-11-27,173,10
 766,30,Salomão Marcio,GK,PFC Montana,3088031,11,1997-02-23,186,0
-767,30,CABRALSidny Sidny Lopes,DEF,SL Benfica,5929945,12,2002-09-18,176,3
+767,30,Sidny Lopes Cabral,DEF,SL Benfica,5929945,12,2002-09-18,176,3
 768,30,Deroy Deroy Duarte,MID,PFC Ludogorets Razgrad,2124154,34,1999-07-04,177,0
 769,30,Michael Laros Duarte,MID,Puskás Akadémia FC,1740475,21,1997-02-28,180,1
-770,30,SEMEDOJair Yannick,MID,SC Farense,3606772,11,1995-12-29,176,1
+770,30,Jair Semedo,MID,SC Farense,3606772,11,1995-12-29,176,1
 771,30,Johnson Willy,MID,AC Omonia,6596233,39,1994-04-27,185,3
 772,30,Emanuel Telmo,MID,Vitória SC,2210275,17,2001-06-21,180,1
 773,30,Dailon Dailon Livramento,FWD,Casa Pia AC,2550605,23,2001-05-04,185,7
 774,30,Isaac Ryan,FWD,I ğ dır FK,3205680,99,1990-01-08,178,22
 775,30,Miguel Nuno Da Costa,MID,Ba ş ak ş ehir FK,4137438,10,1991-02-10,182,2
-776,30,MOREIRASteven Steven,DEF,Columbus Crew,3956667,21,1994-08-13,178,0
+776,30,Steven Moreira,DEF,Columbus Crew,3956667,21,1994-08-13,178,0
 777,30,Joaquim Cj Dos Santos,GK,San Diego FC,2840276,1,2000-08-24,189,0
 778,30,Fabricio Wagner Pina,DEF,Trabzonspor,1897398,14,2002-11-03,180,0
-779,30,PIRESKelvin Kelvin,DEF,SJK,4525251,6,2000-06-05,193,1
+779,30,Kelvin Pires,DEF,SJK,4525251,6,2000-06-05,193,1
 780,30,Sandro Helio Varela,MID,Maccabi Tel-Aviv FC,2700705,21,2002-05-03,176,0
 781,31,Dhahi Nawaf Alaqidi,GK,Al Nassr FC,3121699,24,2000-05-10,186,0
 782,31,Hassan Ali Majrashi,DEF,Al Ahli FC,5720290,21,1999-10-02,169,0
@@ -885,7 +885,7 @@ player_id,team_id,player_name,position,club_team,market_value_eur,caps,date_of_b
 884,34,Pape Alassane Gueye,MID,Villarreal CF,40000000,43,1999-01-24,189,6
 885,35,Talib Raheem Fahad Talib,GK,Al Talaba SC,4191494,21,1994-10-21,192,0
 886,35,Ghareeb Solaka Rebin Sulaka,DEF,Port FC,3130321,56,1992-04-12,193,1
-887,35,Haydar Hussein Hussein,DEF,Pogo ń  Szczecin,4940702,28,2002-03-01,182,1
+887,35,Haydar Hussein Hussein,DEF,Pogoń Szczecin,4940702,28,2002-03-01,182,1
 888,35,Tahseen Abd Zaid Zaid,DEF,Pakhtakor Tashkent FK,2466618,29,2001-01-29,187,1
 889,35,Hashim Rahman Akam Hashim,DEF,Al Zawra'a SC,5802861,15,1998-08-16,184,1
 890,35,Younus Hashim Munaf Younus,DEF,Al Shorta SC,2278760,34,1996-11-16,184,1
@@ -1047,7 +1047,7 @@ player_id,team_id,player_name,position,club_team,market_value_eur,caps,date_of_b
 1046,41,Luiz Matheus,MID,Manchester City FC,36409816,20,1998-08-27,183,2
 1047,41,Ronaldo Cristiano Ronaldo,FWD,Al Nassr FC,10000000,229,1985-02-05,185,143
 1048,41,Miguel Bruno,MID,Manchester United FC,27556372,90,1994-09-08,183,29
-1049,41,RAMOSGonçalo Goncalo,FWD,Paris Saint-Germain,61031905,26,2001-06-20,185,10
+1049,41,Gonçalo Ramos,FWD,Paris Saint-Germain,61031905,26,2001-06-20,185,10
 1050,41,Bernardo Bernardo Silva,MID,Manchester City FC,22000000,110,1994-08-10,173,14
 1051,41,João Joao Felix,FWD,Al Nassr FC,17430671,54,1999-11-10,179,12
 1052,41,Pedro Jose Sa,GK,Wolverhampton Wanderers FC,58279443,5,1993-01-17,192,0
@@ -1243,7 +1243,7 @@ player_id,team_id,player_name,position,club_team,market_value_eur,caps,date_of_b
 1242,48,Anibal Casis Godoy,MID,San Diego FC,3706253,160,1990-02-10,184,4
 1243,48,Cesar Augusto Yanis,MID,CD Cobresal,9547230,55,1996-01-28,160,5
 1244,48,Orlando Mosquera,GK,Al Fayha FC,700000,50,1994-12-25,191,0
-1245,48,Michael Amir Murillo,DEF,Be ş ikta ş  JK,7830169,94,1996-02-11,185,9
+1245,48,Michael Amir Murillo,DEF,Beşiktaş JK,7830169,94,1996-02-11,185,9
 1246,48,Azarías Emmanuel Londono,FWD,CD Universidad Católica,4490434,13,2001-06-21,185,1
 1247,48,Roderick Alonso Miller,DEF,Turan Tovuz,9948860,49,1992-04-03,190,2
 1248,48,Jorge Abdiel Gutierrez,DEF,Deportivo La Guaira,8097757,18,1998-09-01,171,0
