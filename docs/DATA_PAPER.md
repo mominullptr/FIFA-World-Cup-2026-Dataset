@@ -9,7 +9,7 @@ Open Access Repository: [10.5281/zenodo.21592427](https://doi.org/10.5281/zenodo
 
 ### Abstract
 
-The 2026 FIFA World Cup expanded the international tournament format from 32 to 48 national teams, increasing the schedule from 64 to 104 matches across 16 host venues in Canada, Mexico, and the United States (concluding on July 19, 2026, with Spain defeating Argentina 1–0 in the Final). While demand for quantitative sports analytics continues to grow, open-access football datasets frequently lack relational constraints, complete squad lineups, standardized player identifiers, or expected goals (xG) metrics. Here, we present the **FIFA World Cup 2026 Master Dataset**, a 3rd Normal Form (3NF) relational database capturing all 104 matches, 48 qualified national teams, 16 host venues, 28 match officials, 1,248 registered squad players, 5,408 match lineup records (26 registered players per team per fixture), 850 chronological match events, tactical team statistics, expected goals (xG), and pre-engineered predictive feature matrices. Data was collected continuously during the 39-day tournament via an automated multi-source ingestion pipeline, normalized into 12 relational tables, and verified using an automated 10-stage programmatic test suite alongside an empirical spot-check of 30 matches against official FIFA Technical Study Group (TSG) reports (2,397 / 2,400 concordant telemetry points; 99.88% empirical accuracy). Distributed across CSV, Snappy-compressed Apache Parquet, and SQLite formats (`sqlite_fifa_world_cup_2026.db`), this dataset provides an open-access benchmark for sports analytics, tournament expansion research, and predictive outcome modeling.
+The 2026 FIFA World Cup expanded the international tournament format from 32 to 48 national teams, increasing the schedule from 64 to 104 matches across 16 host venues in Canada, Mexico, and the United States (concluding on July 19, 2026, with Spain defeating Argentina 1–0 in the Final). While demand for quantitative sports analytics continues to grow, open-access football datasets frequently lack relational constraints, complete squad lineups, standardized player identifiers, or expected goals (xG) metrics. Here, we present the **FIFA World Cup 2026 Master Dataset**, a 3rd Normal Form (3NF) relational database capturing all 104 matches, 48 qualified national teams, 16 host venues, 28 match officials, 1,248 registered squad players, 5,408 match lineup records (26 registered players per team per fixture), 850 chronological match events, tactical team statistics, expected goals (xG), and pre-engineered predictive feature matrices. Data was collected continuously during the 39-day tournament via an automated multi-source ingestion pipeline, normalized into 12 relational tables, and verified using an automated 13-stage programmatic test suite alongside an empirical spot-check of 30 matches against official FIFA Technical Study Group (TSG) reports (2,397 / 2,400 concordant telemetry points; 99.88% empirical accuracy). Distributed across CSV, Snappy-compressed Apache Parquet, and SQLite formats (`sqlite_fifa_world_cup_2026.db`), this dataset provides an open-access benchmark for sports analytics, tournament expansion research, and predictive outcome modeling.
 
 ---
 
@@ -55,7 +55,7 @@ $$\text{Official FIFA Bulletins} \succ \text{Sofascore Technical Summaries} \suc
 Figure 1 outlines the complete end-to-end data acquisition, entity resolution, relational normalization, and programmatic verification pipeline.
 
 ![Figure 1](../assets/figures/figure1_pipeline_diagram.png)
-**Figure 1 | End-to-end data acquisition, entity resolution, 3NF relational normalization (12 tables), and programmatic verification pipeline.** Schematic overview of raw feed harvesting, 3NF decomposition into 12 tables, 10-stage validation suite, and multi-format delivery.
+**Figure 1 | End-to-end data acquisition, entity resolution, 3NF relational normalization (12 tables), and programmatic verification pipeline.** Schematic overview of raw feed harvesting, 3NF decomposition into 12 tables, 13-stage validation suite, and multi-format delivery.
 
 ### 3.2 Relational Normalization & Feature Engineering
 
@@ -143,17 +143,17 @@ To provide full transparency into schema implementation, Tables 4A–4C present 
 
 ## 5. Technical Validation
 
-Data quality was audited via an automated 12-stage programmatic test suite (`validate_dataset.py`) alongside a pre-cleaning error tracking log (27 raw ingestion anomalies resolved; 1.00% raw error rate) and an external ground-truth spot check of 30 matches against official FIFA Technical Study Group (TSG) post-match reports [13] (99.88% empirical accuracy).
+Data quality was audited via an automated 13-stage programmatic test suite (`validate_dataset.py`) alongside a pre-cleaning error tracking log (27 raw ingestion anomalies resolved; 1.00% raw error rate) and an external ground-truth spot check of 30 matches against official FIFA Technical Study Group (TSG) post-match reports [13] (99.88% empirical accuracy).
 
 ### 5.1 Programmatic Verification Suite
 
 Table 3 details the assertions executed across all database entities, multi-format delivery files, and the SQLite database engine.
 
-### Table 3: Programmatic 12-Stage Verification Suite Audit Results
+### Table 3: Programmatic 13-Stage Verification Suite Audit Results
 
 | Stage | Validation Domain | Mathematical Assertion / Integrity Rule | Executed Checks | Audit Result |
 | --- | --- | --- | --- | --- |
-| 1 | Row Count Integrity | $N_{\text{teams}}=48, N_{\text{venues}}=16, N_{\text{stages}}=7, N_{\text{referees}}=28, N_{\text{players}}=1248, N_{\text{matches}}=104, N_{\text{lineups}}=5408, N_{\text{events}}=855$ (+ ML & Universal) | 16 | **PASS (100% Verified)** |
+| 1 | Row Count Integrity | $N_{\text{teams}}=48, N_{\text{venues}}=16, N_{\text{stages}}=7, N_{\text{referees}}=28, N_{\text{players}}=1248, N_{\text{matches}}=104, N_{\text{lineups}}=5408, N_{\text{events}}=850$ (+ ML & Universal) | 16 | **PASS (100% Verified)** |
 | 2 | Primary Key Uniqueness | $\text{Count}(PK_t) = \text{CountDistinct}(PK_t)$ and 0 NULL PKs across all 16 tables | 16 | **PASS (100% Verified)** |
 | 3 | Referential Integrity | Zero orphaned foreign key child rows ($FK \in PK_{\text{Parent}}$) across all relational links | 12 | **PASS (100% Verified)** |
 | 4 | Score & Status Logic | $\text{Status} = \text{'Completed'} \implies \text{Score} \neq \text{NULL} \land xG \ge 0$; Penalties populated if applicable | 5 | **PASS (100% Verified)** |
@@ -163,8 +163,9 @@ Table 3 details the assertions executed across all database entities, multi-form
 | 8 | Goal & OG Reconciliation | $\sum \text{Goals}(p) + \sum \text{Opponent\_OGs} = 308$; Team Match Scores 100% Reconciled ($294 + 14 = 308$) | 5 | **PASS (100% Verified)** |
 | 9 | Referee Neutrality & GK Rules | Official nationality $\neq$ Home/Away nationality; Goalkeeper saves $> 0 \implies \text{GK}$, outfield saves NULL | 106 | **PASS (100% Verified)** |
 | 10 | Multi-Format Parity | SQLite `PRAGMA foreign_key_check` = 0; Views exist; 14 Snappy Parquet + 2 Universal Parquet verified | 18 | **PASS (100% Verified)** |
-| 11 | 3-Way (+ Universal) Parity | Exact equality across `match_events`/`match_lineups`, `player_stats`, `match_team_stats`, and Universal tables (294 Goals, 14 OGs, 204 Assists, 273 Yellow Cards, 15 Red Cards, 211,797 Minutes) | 6 | **PASS (100% Verified)** |
+| 11 | 5-Way Mathematical Parity | Exact equality across `match_events`/`match_lineups`, `player_stats`, `match_team_stats`, and both Universal tables (294 Goals, 14 OGs, 204 Assists, 268 Yellow Cards, 2 Second Yellows, 15 Red Dismissals, 211,797 Minutes) | 7 | **PASS (100% Verified)** |
 | 12 | ML Zero-Leakage Isolation | Zero post-match target columns (`home_score`, `away_score`, `xg`, `match_result`) in `match_prediction_features_X.csv` | 1 | **PASS (100% Verified)** |
+| 13 | Internet Ground-Truth Benchmarks | Live Wikipedia & FIFA/Statz AI parity across top scorers, clean sheets, and team/player disciplinary totals | 13 | **PASS (100% Verified)** |
 
 ### 5.2 Empirical Visualizations
 
@@ -225,7 +226,7 @@ These empirical results reflect the genuine stochastic uncertainty inherent in k
 ## 8. Data & Code Availability
 
 The dataset and software pipeline are openly archived under Creative Commons CC0 1.0 Universal:
-* **Zenodo Archive:** [10.5281/zenodo.21592427](https://doi.org/10.5281/zenodo.21592427) (Version v1.0.0 Static Post-Tournament Snapshot)
+* **Zenodo Archive:** [10.5281/zenodo.21592427](https://doi.org/10.5281/zenodo.21592427) (Version v2.0.0 Ground-Truth Reconciled Release)
 * **GitHub Repository:** [github.com/mominullptr/FIFA-World-Cup-2026-Dataset](https://github.com/mominullptr/FIFA-World-Cup-2026-Dataset)
 * **Kaggle Hub:** [kaggle.com/datasets/mominullptr/fifa-world-cup-2026-dataset](https://kaggle.com/datasets/mominullptr/fifa-world-cup-2026-dataset)
 * **Hugging Face Hub:** [huggingface.co/datasets/mominullptr/fifa-world-cup-2026-dataset](https://huggingface.co/datasets/mominullptr/fifa-world-cup-2026-dataset)
