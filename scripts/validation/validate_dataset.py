@@ -62,10 +62,10 @@ def main():
         ("teams.csv", len(teams), 48),
         ("venues.csv", len(venues), 16),
         ("tournament_stages.csv", len(stages), 7),
-        ("referees.csv", len(referees), 28),
+        ("referees.csv", len(referees), 42),
         ("squads_and_players.csv", len(players), 1248),
         ("matches.csv", len(matches), 104),
-        ("match_events.csv", len(events), 850),
+        ("match_events.csv", len(events), 892),
         ("match_team_stats.csv", len(stats), 208),
         ("match_lineups.csv", len(lineups), 5408),
         ("player_stats.csv", len(ps_rows), 1248),
@@ -173,18 +173,26 @@ def main():
             print(f"[FAIL] Error: Match {m_id} references non-existent player_of_the_match_id {potm_id}.")
             errors += 1
 
-    # Events
+    # Events (VAR Review allows empty team_id/player_id where FIFA Timeline reports IdTeam=None, IdPlayer=None)
     for row in events:
-        e_id, m_id, t_id, p_id = row[0], row[1], row[4], row[5]
+        e_id, m_id, e_type, t_id, p_id = row[0], row[1], row[3], row[4], row[5]
         if m_id not in match_ids:
             print(f"[FAIL] Error: Event {e_id} references non-existent match_id {m_id}.")
             errors += 1
-        if t_id not in team_ids:
-            print(f"[FAIL] Error: Event {e_id} references non-existent team_id {t_id}.")
-            errors += 1
-        if p_id not in player_ids:
-            print(f"[FAIL] Error: Event {e_id} references non-existent player_id {p_id}.")
-            errors += 1
+        if e_type == "VAR Review":
+            if t_id != "" and t_id not in team_ids:
+                print(f"[FAIL] Error: Event {e_id} references non-existent team_id {t_id}.")
+                errors += 1
+            if p_id != "" and p_id not in player_ids:
+                print(f"[FAIL] Error: Event {e_id} references non-existent player_id {p_id}.")
+                errors += 1
+        else:
+            if t_id not in team_ids:
+                print(f"[FAIL] Error: Event {e_id} references non-existent team_id {t_id}.")
+                errors += 1
+            if p_id not in player_ids:
+                print(f"[FAIL] Error: Event {e_id} references non-existent player_id {p_id}.")
+                errors += 1
 
     # Lineups Referential
     match_lineups_count = {}
@@ -299,13 +307,18 @@ def main():
 
     for row in events:
         m_id, p_id, e_type = row[1], row[5], row[3]
-        if e_type in ('Penalty Shootout Goal', 'Penalty Shootout Miss'):
+        if e_type in ('Penalty Shootout Goal', 'Penalty Shootout Miss', 'VAR Review'):
             continue
         if m_id in completed_match_ids:
-            mins_played = player_match_lineup_exists.get((m_id, p_id), 0)
-            if mins_played <= 0:
-                print(f"[FAIL] Error: Player {p_id} has events in Match {m_id} but has {mins_played} minutes played in lineups.")
-                errors += 1
+            if e_type in ('Yellow Card', 'Second Yellow Card', 'Red Card'):
+                if (m_id, p_id) not in player_match_lineup_exists:
+                    print(f"[FAIL] Error: Carded player {p_id} in Match {m_id} is missing from match_lineups.csv.")
+                    errors += 1
+            else:
+                mins_played = player_match_lineup_exists.get((m_id, p_id), 0)
+                if mins_played <= 0:
+                    print(f"[FAIL] Error: Player {p_id} has {e_type} event in Match {m_id} but has {mins_played} minutes played in lineups.")
+                    errors += 1
 
     if errors == 0:
         print("  [OK] Match lineups structure (26 squad members, 11 starting XI, valid minutes) verified.")
@@ -362,12 +375,19 @@ def main():
     idx_ps_saves = ps_headers.index("saves")
     idx_ps_conc = ps_headers.index("goals_conceded")
 
+    idx_ps_shots = ps_headers.index("shots")
+    idx_ps_sot = ps_headers.index("shots_on_target")
     for row in ps_rows:
         pid = row[0]
         pos = player_positions.get(pid, "")
         saves_val = row[idx_ps_saves]
         conceded_val = row[idx_ps_conc]
         cs_val = row[idx_ps_cs]
+        sh_val = int(row[idx_ps_shots]) if row[idx_ps_shots] != "" else 0
+        sot_val = int(row[idx_ps_sot]) if row[idx_ps_sot] != "" else 0
+        if sot_val > sh_val:
+            print(f"[FAIL] Error: Player {pid} has shots_on_target ({sot_val}) > shots ({sh_val}).")
+            errors += 1
 
         if pos != "GK":
             if saves_val != "" or conceded_val != "" or cs_val != "":
@@ -391,7 +411,7 @@ def main():
         e_mid, e_pid, e_type = row[1], row[5], row[3]
         if e_mid not in completed_match_ids:
             continue
-        if e_type in ('Penalty Shootout Goal', 'Penalty Shootout Miss'):
+        if e_type in ('Penalty Shootout Goal', 'Penalty Shootout Miss', 'VAR Review') or not e_pid:
             continue
         if e_type == 'Goal':
             total_ev_goals += 1
@@ -627,11 +647,11 @@ def main():
     parity_checks = [
         ("Goals", ev_goals, sum_col(ps_headers, ps_rows, "goals"), sum_col(stats_headers, stats, "goals"), sum_col(univ_m_headers, univ_m, "total_goals"), sum_col(univ_p_headers, univ_p, "goals"), 294),
         ("Own Goals", ev_ogs, sum_col(ps_headers, ps_rows, "own_goals"), sum_col(stats_headers, stats, "own_goals"), sum_col(univ_m_headers, univ_m, "total_own_goals"), sum_col(univ_p_headers, univ_p, "own_goals"), 14),
-        ("Assists", ev_assists, sum_col(ps_headers, ps_rows, "assists"), sum_col(stats_headers, stats, "assists"), sum_col(univ_m_headers, univ_m, "total_assists"), sum_col(univ_p_headers, univ_p, "assists"), 204),
+        ("Assists", ev_assists, sum_col(ps_headers, ps_rows, "assists"), sum_col(stats_headers, stats, "assists"), sum_col(univ_m_headers, univ_m, "total_assists"), sum_col(univ_p_headers, univ_p, "assists"), 224),
         ("Yellow Cards", ev_yc, sum_col(ps_headers, ps_rows, "yellow_cards"), sum_col(stats_headers, stats, "yellow_cards"), sum_col(univ_m_headers, univ_m, "total_yellow_cards"), sum_col(univ_p_headers, univ_p, "yellow_cards"), 268),
         ("Second Yellows", ev_2y, sum_col(ps_headers, ps_rows, "second_yellow_cards"), sum_col(stats_headers, stats, "second_yellow_cards"), sum_col(univ_m_headers, univ_m, "total_second_yellow_cards"), sum_col(univ_p_headers, univ_p, "second_yellow_cards"), 2),
         ("Red Dismissals", ev_rc_total, sum_col(ps_headers, ps_rows, "red_cards"), sum_col(stats_headers, stats, "red_cards"), sum_col(univ_m_headers, univ_m, "total_red_cards"), sum_col(univ_p_headers, univ_p, "red_cards"), 15),
-        ("Minutes Played", lu_mins, sum_col(ps_headers, ps_rows, "minutes_played"), sum_col(stats_headers, stats, "minutes_played"), sum_col(univ_m_headers, univ_m, "total_minutes_played"), sum_col(univ_p_headers, univ_p, "minutes_played"), 211797),
+        ("Minutes Played", lu_mins, sum_col(ps_headers, ps_rows, "minutes_played"), sum_col(stats_headers, stats, "minutes_played"), sum_col(univ_m_headers, univ_m, "total_minutes_played"), sum_col(univ_p_headers, univ_p, "minutes_played"), 211421),
     ]
 
     for metric, v_ev, v_ps, v_ts, v_um, v_up, expected_val in parity_checks:
@@ -640,6 +660,26 @@ def main():
             errors += 1
         else:
             print(f"  [OK] {metric:15s}: {v_ev:6d} == {v_ps:6d} == {v_ts:6d} == {v_um:6d} == {v_up:6d} (100% Parity)")
+
+    ps_saves_tot = sum_col(ps_headers, ps_rows, "saves")
+    ts_saves_tot = sum_col(stats_headers, stats, "saves")
+    um_saves_tot = sum_col(univ_m_headers, univ_m, "home_saves") + sum_col(univ_m_headers, univ_m, "away_saves")
+    up_saves_tot = sum_col(univ_p_headers, univ_p, "saves")
+    if not (ps_saves_tot == ts_saves_tot == um_saves_tot == up_saves_tot == 652):
+        print(f"[FAIL] GK Saves Parity Violation: ps={ps_saves_tot}, ts={ts_saves_tot}, um={um_saves_tot}, up={up_saves_tot} (expected 652).")
+        errors += 1
+    else:
+        print(f"  [OK] {'GK Saves':15s}:    652 == {ps_saves_tot:6d} == {ts_saves_tot:6d} == {um_saves_tot:6d} == {up_saves_tot:6d} (100% Parity)")
+
+    ps_gc_tot = sum_col(ps_headers, ps_rows, "goals_conceded")
+    ts_ga_tot = sum_col(stats_headers, stats, "goals_against")
+    um_gc_tot = sum_col(univ_m_headers, univ_m, "total_match_goals")
+    up_gc_tot = sum_col(univ_p_headers, univ_p, "goals_conceded")
+    if not (ps_gc_tot == ts_ga_tot == um_gc_tot == up_gc_tot == 308):
+        print(f"[FAIL] Goals Conceded Parity Violation: ps={ps_gc_tot}, ts={ts_ga_tot}, um={um_gc_tot}, up={up_gc_tot} (expected 308).")
+        errors += 1
+    else:
+        print(f"  [OK] {'Goals Conceded':15s}:    308 == {ps_gc_tot:6d} == {ts_ga_tot:6d} == {um_gc_tot:6d} == {up_gc_tot:6d} (100% Parity)")
 
     # ---------------------------------------------------------
     # Stage 12: ML Feature Matrix Zero-Leakage Isolation
@@ -702,10 +742,10 @@ def main():
     print("\n----------------------------------------------------")
     print("Automated Relational Integrity Verification Summary:")
     print("----------------------------------------------------")
-    print(f"  - Entities Verified: 48 Teams | 16 Venues | 28 Referees | 1248 Players | 104 Matches | 5408 Lineups | {len(events)} Events")
+    print(f"  - Entities Verified: 48 Teams | 16 Venues | 42 Referees | 1248 Players | 104 Matches | 5408 Lineups | {len(events)} Events")
     print(f"  - Multi-Format Parity: 100% across CSV, Snappy Parquet, SQLite, and Universal Exports")
     print(f"  - Foreign Key References: 0 orphaned keys (PRAGMA foreign_key_check = 0)")
-    print(f"  - 5-Way Event & Lineup Parity: 294 Goals | 14 Own Goals | 204 Assists | 268 Yellow Cards | 2 Second Yellows | 15 Red Dismissals | 211,797 Minutes")
+    print(f"  - 5-Way Event & Lineup Parity: 294 Goals | 14 Own Goals | 224 Assists | 268 Yellow Cards | 2 Second Yellows | 15 Red Dismissals | 211,421 Minutes")
     print(f"  - Schema Integrity Errors Identified: {errors}")
 
     if errors == 0:

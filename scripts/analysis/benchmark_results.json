@@ -4,15 +4,15 @@
     "log_loss": 1.06
   },
   "Logistic Regression": {
-    "accuracy": 56.2,
-    "log_loss": 1.1
+    "accuracy": 59.4,
+    "log_loss": 1.11
   },
   "Random Forest (100 trees)": {
-    "accuracy": 59.4,
-    "log_loss": 0.83
+    "accuracy": 56.2,
+    "log_loss": 0.85
   },
   "XGBoost Classifier": {
-    "accuracy": 56.2,
-    "log_loss": 0.88
+    "accuracy": 59.4,
+    "log_loss": 0.89
   }
 }

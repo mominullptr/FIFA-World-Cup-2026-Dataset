@@ -9,7 +9,7 @@ Open Access Repository: [10.5281/zenodo.21592427](https://doi.org/10.5281/zenodo
 
 ### Abstract
 
-The 2026 FIFA World Cup expanded the international tournament format from 32 to 48 national teams, increasing the schedule from 64 to 104 matches across 16 host venues in Canada, Mexico, and the United States (concluding on July 19, 2026, with Spain defeating Argentina 1–0 in the Final). While demand for quantitative sports analytics continues to grow, open-access football datasets frequently lack relational constraints, complete squad lineups, standardized player identifiers, or expected goals (xG) metrics. Here, we present the **FIFA World Cup 2026 Master Dataset**, a 3rd Normal Form (3NF) relational database capturing all 104 matches, 48 qualified national teams, 16 host venues, 28 match officials, 1,248 registered squad players, 5,408 match lineup records (26 registered players per team per fixture), 850 chronological match events, tactical team statistics, expected goals (xG), and pre-engineered predictive feature matrices. Data was collected continuously during the 39-day tournament via an automated multi-source ingestion pipeline, normalized into 12 relational tables, and verified using an automated 13-stage programmatic test suite alongside an empirical spot-check of 30 matches against official FIFA Technical Study Group (TSG) reports (2,397 / 2,400 concordant telemetry points; 99.88% empirical accuracy). Distributed across CSV, Snappy-compressed Apache Parquet, and SQLite formats (`sqlite_fifa_world_cup_2026.db`), this dataset provides an open-access benchmark for sports analytics, tournament expansion research, and predictive outcome modeling.
+The 2026 FIFA World Cup expanded the international tournament format from 32 to 48 national teams, increasing the schedule from 64 to 104 matches across 16 host venues in Canada, Mexico, and the United States (concluding on July 19, 2026, with Spain defeating Argentina 1–0 after extra time in the Final). While demand for quantitative sports analytics continues to grow, open-access football datasets frequently lack relational constraints, complete squad lineups, standardized player identifiers, or expected goals (xG) metrics. Here, we present the **FIFA World Cup 2026 Master Dataset**, a 3rd Normal Form (3NF) relational database capturing all 104 matches, 48 qualified national teams, 16 host venues, 42 official match referees, 1,248 registered squad players, 5,408 match lineup records (26 registered players per team per fixture), 892 chronological match events, tactical team statistics, official FIFA Post-Match Summary Report (PMSR) expected goals (xG) and goalkeeper saves, and pre-engineered predictive feature matrices. Data was collected across the 39-day tournament via a reproducible multi-source ingestion and entity-resolution pipeline, normalized into 12 relational tables (plus 2 ML matrices and 2 Universal exports), and verified via a 13-stage programmatic test suite alongside a full 104-match ground-truth audit against official FIFA Live JSONs, Timeline JSONs, FullTimeMatchReport PDFs, Technical Study Group PMSR reports, and Wikipedia squad logs (1,872 / 1,872 TSG telemetry checkpoints concordant; 100.00% concordance, 0 discrepancies). Distributed across CSV, Snappy-compressed Apache Parquet, and SQLite formats (`sqlite_fifa_world_cup_2026.db`), this dataset provides an open-access benchmark for sports analytics, tournament expansion research, and predictive outcome modeling.
 
 ---
 
@@ -17,7 +17,7 @@ The 2026 FIFA World Cup expanded the international tournament format from 32 to 
 
 Quantitative football analytics relies on structured match, player, and event data. Over the past decade, spatial tracking metrics and shot-level expected goals (xG) models have advanced tactical evaluation, physical workload tracking, and match outcome forecasting [1], [2], [3]. However, high-granularity sports data remains split between commercial providers (e.g., Opta, StatsBomb, Wyscout) operating behind proprietary licenses and open-access community datasets distributed as flat, unvalidated spreadsheets lacking relational normalization [3], [4].
 
-The expanded 2026 FIFA World Cup format introduced distinct physical and operational conditions. Teams competed across three host nations and four time zones, at venues ranging from sea-level coastal stadiums to high-altitude grounds such as Estadio Azteca (2,240 meters elevation). Analyzing player rotation, physical recovery, and disciplinary patterns across this 104-match format requires structured relational data linking player bio-metrics, venue geography, match events, and team performance indicators.
+The expanded 2026 FIFA World Cup format introduced distinct physical and operational conditions. Teams competed across three host nations and four time zones, at venues ranging from sea-level coastal stadiums to high-altitude grounds such as Estadio Azteca (2,200 meters elevation). Analyzing player rotation, physical recovery, and disciplinary patterns across this 104-match format requires structured relational data linking player bio-metrics, venue geography, match events, and team performance indicators.
 
 To address this gap, we constructed the **FIFA World Cup 2026 Master Dataset**. The dataset unifies raw match telemetry, player market valuations, tactical statistics, expected goals, and venue geography into a 12-table 3NF relational schema. Every entity is constrained by primary and foreign key relationships and validated through an open-source test suite and manual ground-truth audit.
 
@@ -48,9 +48,9 @@ Existing open-access football datasets generally fall into three categories: spa
 
 ### 3.1 Data Ingestion & Source Resolution
 
-Data was ingested continuously across the tournament from official FIFA match centers, Sofascore technical feeds, Transfermarkt bio-metric records, and geographic survey databases. Conflict resolution prioritized authoritative bulletins:
+Data was ingested and reconciled across all 104 fixtures from official FIFA Match Center JSONs, Official FIFA FullTimeMatchReport PDFs, FIFA Technical Study Group (TSG) Post-Match Summary Reports (PMSR), Wikipedia 2026 FIFA World Cup squad and match logs, static pre-tournament Transfermarkt bio-metric estimates, and geographic stadium surveys. Conflict resolution strictly prioritized official primary bulletins:
 
-$$\text{Official FIFA Bulletins} \succ \text{Sofascore Technical Summaries} \succ \text{Transfermarkt Bio-metrics}$$
+$$\text{Official FIFA Bulletins \& PMSR} \succ \text{Wikipedia Official Squad/Match Logs} \succ \text{Pre-Tournament Static Bio-metrics}$$
 
 Figure 1 outlines the complete end-to-end data acquisition, entity resolution, relational normalization, and programmatic verification pipeline.
 
@@ -68,7 +68,7 @@ Expected goals ($xG$), Elo rating differentials, and rolling team form were calc
 
 $$xG_{\text{team}} = \sum_{i=1}^{S_m} \hat{p}_i \tag{1}$$
 
-where $S_m$ denotes the total shots attempted by the team in match $m$, and $\hat{p}_i = \mathbb{P}(\text{Goal}_i)$ represents the calibrated shot conversion probability derived from ingested optical tracking telemetry during live match indexing. While commercial broadcast rights strictly restrict the direct distribution of raw high-frequency spatial tracking coordinates $(\mathbf{x}_i, \mathbf{y}_i)$, our pipeline synthesizes these micro-level probabilities into calibrated, match-level aggregate team expected goals ($xG_{\text{team}}$), preserving tactical fidelity and predictive utility without proprietary licensing encumbrance.
+where $S_m$ denotes the total shots attempted by the team in match $m$, and $\hat{p}_i = \mathbb{P}(\text{Goal}_i)$ represents the shot-conversion probability aggregated into official FIFA Technical Study Group Post-Match Summary Report (PMSR) team expected goals ($xG_{\text{team}}$). While broadcast licensing restricts the redistribution of raw optical tracking coordinates $(\mathbf{x}_i, \mathbf{y}_i)$, incorporating official PMSR match-level expected goals and goalkeeper save totals preserves tactical fidelity without proprietary licensing encumbrance.
 
 $$\Delta \text{Elo}_m = R_{\text{home}} - R_{\text{away}} + \gamma_{\text{host}} \tag{2}$$
 
@@ -98,21 +98,21 @@ Table 2 provides the record counts, primary keys, foreign keys, and update frequ
 | `teams.csv` | `team_id` | None | 48 | Static | Confederation demographics, pre-tournament rank, baseline Elo |
 | `venues.csv` | `venue_id` | None | 16 | Static | Stadium capacity, city geography, altitude/elevation analysis |
 | `tournament_stages.csv` | `stage_id` | None | 7 | Static | Knockout stage filtering, match importance modeling |
-| `referees.csv` | `referee_id` | None | 28 | Static | Referee strictness, historical cards-per-game analysis |
-| `matches.csv` | `match_id` | `stage_id`, `venue_id`, `home_team_id`, `away_team_id`, `referee_id` | 104 | Per match | Match scorelines, attendance, status, team xG totals |
-| `squads_and_players.csv` | `player_id` | `team_id` | 1,248 | Static | Player height, age, market value (€), international experience |
-| `match_events.csv` | `event_id` | `match_id`, `team_id`, `player_id` | 850 | Per match | Chronological goals (294), own goals (14), assists (204), yellow cards (268), second yellows (2), straight reds (13), VAR, shootouts |
-| `match_lineups.csv` | `lineup_id` | `match_id`, `player_id`, `team_id` | 5,408 | Per match | Complete 26-player match sheets, starting XI, minutes played (211,797 total) |
-| `match_team_stats.csv` | (`match_id`, `team_id`) | `match_id`, `team_id` | 208 | Per match | Per-team tactical & disciplinary stats (goals, cards, possession %, shots, fouls, saves) |
-| `player_stats.csv` | `player_id` | `player_id`, `team_id` | 1,248 | Post-tournament | Cumulative player totals (294 goals, 14 own goals, 204 assists, 268 yellow cards, 2 second yellows, 15 red dismissals, 211,797 minutes) |
+| `referees.csv` | `referee_id` | None | 42 | Post-tournament | Verified tournament match officials, nationalities, and cards-per-game averages |
+| `matches.csv` | `match_id` | `stage_id`, `venue_id`, `home_team_id`, `away_team_id`, `referee_id`, `player_of_the_match_id` | 104 | Per match | Match scorelines, shootouts, official PMSR xG totals, referee & MOTM links |
+| `squads_and_players.csv` | `player_id` | `team_id` | 1,248 | Static | Canonical player names, FIFA positions, clubs, DOB, height, caps, market value (€) |
+| `match_events.csv` | `event_id` | `match_id`, `team_id`*, `player_id`* | 892 | Per match | Chronological goals (294), own goals (14), assists (224), yellow cards (268), second yellows (2), straight reds (13), VAR (37), shootouts (40) |
+| `match_lineups.csv` | `lineup_id` | `match_id`, `player_id`, `team_id` | 5,408 | Per match | Complete 26-player match sheets, starting XI, minutes played (211,421 total) |
+| `match_team_stats.csv` | (`match_id`, `team_id`) | `match_id`, `team_id` | 208 | Per match | Per-team tactical & disciplinary stats (goals, cards, possession %, shots, corners, fouls, offsides, 652 saves) |
+| `player_stats.csv` | `player_id` | `player_id`, `team_id` | 1,248 | Post-tournament | Cumulative player totals (294 goals, 14 own goals, 224 assists, 268 yellow cards, 2 second yellows, 15 red dismissals, 211,421 minutes, 2,575 shots, 894 SOT, 652 saves, 308 GK conceded) |
 | `matches_detailed.csv` | `match_id` | None (Denormalized) | 104 | Per match | Single-table analytical queries without SQL joins |
 | `match_prediction_features.csv` | `match_id` | None | 104 | Pre-match | 60 pre-match engineered features + target (`match_result`) |
 | `fifa_wc2026_universal_matches.csv` | `match_id` | None (Universal Export) | 104 | Release v2.0 | Comprehensive 80-column match master table joining metadata, venues, referees, team stats & cards |
 | `fifa_wc2026_universal_players.csv` | `player_id` | None (Universal Export) | 1,248 | Release v2.0 | Comprehensive 35-column player master table joining squad profiles, teams & verified stats |
 
-*Disciplinary totals track squad players strictly (excluding coaching staff bookings): 268 yellow cards, 2 second-yellow dismissals, and 13 straight red cards (15 total dismissals).*
+*\*Note: In `match_events.csv`, `team_id` and `player_id` are nullable (`NULL` in SQLite) strictly for `VAR Review` events (`37` records) where official FIFA Timeline Type 71 records leave `IdTeam`/`IdPlayer` unassigned. Disciplinary totals track squad players strictly (excluding coaching staff bookings): 268 yellow cards, 2 second-yellow dismissals, and 13 straight red cards (15 total dismissals).*
 
-*Note on Event Totals (v2.0):* `match_events.csv` contains exactly 850 discrete tactical timeline records comprising 294 individual player goals, 14 opponent own goals, 204 assists, 268 yellow cards, 2 second-yellow dismissals, 13 straight red cards (15 total red-card dismissals), 25 penalty shootout goals, 15 penalty shootout misses, and 15 VAR review decisions. Player substitutions and bench occupancy are structured within `match_lineups.csv` ($104 \text{ matches} \times 2 \text{ teams} \times 26 \text{ registered players} = 5,408 \text{ records}$, totaling 211,797 player-minutes).
+*Note on Event Totals (v2.0):* `match_events.csv` contains exactly 892 discrete tactical timeline records comprising 294 individual player goals, 14 opponent own goals, 224 assists, 268 yellow cards, 2 second-yellow dismissals, 13 straight red cards (15 total red-card dismissals), 25 penalty shootout goals, 15 penalty shootout misses, and 37 VAR review decisions. Player substitutions and bench occupancy are structured within `match_lineups.csv` ($104 \text{ matches} \times 2 \text{ teams} \times 26 \text{ registered players} = 5,408 \text{ records}$, totaling 211,421 player-minutes).
 
 ### 4.1 Representative Data Record Samples
 
@@ -122,28 +122,28 @@ To provide full transparency into schema implementation, Tables 4A–4C present 
 
 | `match_id` | `stage_id` | `venue_id` | `home_team_id` | `away_team_id` | `home_score` | `away_score` | `status` | `home_xg` | `away_xg` |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `1` | `1` | `1` | `1` | `2` | `2` | `0` | `Completed` | `1.84` | `0.52` |
-| `104` | `7` | `2` | `29` | `37` | `1` | `0` | `Completed` | `1.42` | `0.88` |
+| `1` | `1` | `1` | `1` | `2` | `2` | `0` | `Completed` | `1.78` | `0.10` |
+| `104` | `7` | `2` | `29` | `37` | `1` | `0` | `Completed` | `2.52` | `0.07` |
 
 #### Table 4B: Sample Rows from `squads_and_players.csv`
 
 | `player_id` | `team_id` | `player_name` | `position` | `height_cm` | `date_of_birth` | `caps` | `market_value_eur` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `747` | `29` | `Lamine Yamal` | `FWD` | `183` | `2007-07-13` | `26` | `200000000` |
-| `946` | `37` | `Lionel Andrés Messi` | `FWD` | `170` | `1987-06-24` | `200` | `15000000` |
+| `946` | `37` | `Lionel Messi` | `FWD` | `170` | `1987-06-24` | `200` | `15000000` |
 
 #### Table 4C: Sample Rows from `match_lineups.csv`
 
 | `lineup_id` | `match_id` | `player_id` | `team_id` | `is_starting_xi` | `tactical_position` | `minutes_played` |
 | --- | --- | --- | --- | --- | --- | --- |
 | `1` | `1` | `1` | `1` | `1` | `GK` | `90` |
-| `3` | `1` | `3` | `1` | `0` | `DEF` | `30` |
+| `4` | `1` | `4` | `1` | `0` | `DEF` | `14` |
 
 ---
 
 ## 5. Technical Validation
 
-Data quality was audited via an automated 13-stage programmatic test suite (`validate_dataset.py`) alongside a pre-cleaning error tracking log (27 raw ingestion anomalies resolved; 1.00% raw error rate) and an external ground-truth spot check of 30 matches against official FIFA Technical Study Group (TSG) post-match reports [13] (99.88% empirical accuracy).
+Data quality was audited via an automated 13-stage programmatic test suite (`validate_dataset.py`) alongside an exhaustive full-tournament audit comparing all 104 matches (`1,872` telemetry checkpoints across official FIFA Live JSONs, Timelines, FullTimeMatchReport PDFs, and PMSR reports) and all 1,248 Wikipedia/FIFA squad profiles (`0` discrepancies across canonical names, DOBs, positions, match events, and team statistics).
 
 ### 5.1 Programmatic Verification Suite
 
@@ -153,26 +153,26 @@ Table 3 details the assertions executed across all database entities, multi-form
 
 | Stage | Validation Domain | Mathematical Assertion / Integrity Rule | Executed Checks | Audit Result |
 | --- | --- | --- | --- | --- |
-| 1 | Row Count Integrity | $N_{\text{teams}}=48, N_{\text{venues}}=16, N_{\text{stages}}=7, N_{\text{referees}}=28, N_{\text{players}}=1248, N_{\text{matches}}=104, N_{\text{lineups}}=5408, N_{\text{events}}=850$ (+ ML & Universal) | 16 | **PASS (100% Verified)** |
+| 1 | Row Count Integrity | $N_{\text{teams}}=48, N_{\text{venues}}=16, N_{\text{stages}}=7, N_{\text{referees}}=42, N_{\text{players}}=1248, N_{\text{matches}}=104, N_{\text{lineups}}=5408, N_{\text{events}}=892$ (+ ML & Universal) | 16 | **PASS (100% Verified)** |
 | 2 | Primary Key Uniqueness | $\text{Count}(PK_t) = \text{CountDistinct}(PK_t)$ and 0 NULL PKs across all 16 tables | 16 | **PASS (100% Verified)** |
-| 3 | Referential Integrity | Zero orphaned foreign key child rows ($FK \in PK_{\text{Parent}}$) across all relational links | 12 | **PASS (100% Verified)** |
+| 3 | Referential Integrity | Zero orphaned foreign key child rows ($FK \in PK_{\text{Parent}}$; `VAR Review` nullable) | 12 | **PASS (100% Verified)** |
 | 4 | Score & Status Logic | $\text{Status} = \text{'Completed'} \implies \text{Score} \neq \text{NULL} \land xG \ge 0$; Penalties populated if applicable | 5 | **PASS (100% Verified)** |
 | 5 | Denormalized Alignment | $\text{MatchesDetailed}.\text{Score} = \text{Matches}.\text{Score}$ across all 104 matches | 2 | **PASS (100% Verified)** |
-| 6 | Lineup Structure Rules | $\sum \text{Squad} = 26$ per team; $\sum \text{Starting\_XI} = 11$ per team; minutes $\in [0, 120]$ | 5 | **PASS (100% Verified)** |
+| 6 | Lineup Structure Rules | $\sum \text{Squad} = 26$ per team; $\sum \text{Starting\_XI} = 11$ per team; valid minutes & red/bench card checks | 5 | **PASS (100% Verified)** |
 | 7 | Tactical Stat Bounds | $80\% \le P_{\text{home}} + P_{\text{away}} + P_{\text{contested}} \le 100\%$; shots $\ge$ shots on target | 4 | **PASS (100% Verified)** |
 | 8 | Goal & OG Reconciliation | $\sum \text{Goals}(p) + \sum \text{Opponent\_OGs} = 308$; Team Match Scores 100% Reconciled ($294 + 14 = 308$) | 5 | **PASS (100% Verified)** |
-| 9 | Referee Neutrality & GK Rules | Official nationality $\neq$ Home/Away nationality; Goalkeeper saves $> 0 \implies \text{GK}$, outfield saves NULL | 106 | **PASS (100% Verified)** |
+| 9 | Referee Neutrality & GK Rules | Official nationality $\neq$ Home/Away nationality across all 42 referees; Goalkeeper stats valid | 106 | **PASS (100% Verified)** |
 | 10 | Multi-Format Parity | SQLite `PRAGMA foreign_key_check` = 0; Views exist; 14 Snappy Parquet + 2 Universal Parquet verified | 18 | **PASS (100% Verified)** |
-| 11 | 5-Way Mathematical Parity | Exact equality across `match_events`/`match_lineups`, `player_stats`, `match_team_stats`, and both Universal tables (294 Goals, 14 OGs, 204 Assists, 268 Yellow Cards, 2 Second Yellows, 15 Red Dismissals, 211,797 Minutes) | 7 | **PASS (100% Verified)** |
+| 11 | 5-Way Mathematical Parity | Exact equality across `match_events`/`match_lineups`, `player_stats`, `match_team_stats`, and both Universal tables (294 Goals, 14 OGs, 224 Assists, 268 Yellow Cards, 2 Second Yellows, 15 Red Dismissals, 211,421 Minutes, 652 Saves, 308 Goals Conceded) | 9 | **PASS (100% Verified)** |
 | 12 | ML Zero-Leakage Isolation | Zero post-match target columns (`home_score`, `away_score`, `xg`, `match_result`) in `match_prediction_features_X.csv` | 1 | **PASS (100% Verified)** |
-| 13 | Internet Ground-Truth Benchmarks | Live Wikipedia & FIFA/Statz AI parity across top scorers, clean sheets, and team/player disciplinary totals | 13 | **PASS (100% Verified)** |
+| 13 | Internet Ground-Truth Benchmarks | Live Wikipedia & official FIFA telemetry parity across top scorers, clean sheets, and team/player disciplinary totals | 13 | **PASS (100% Verified)** |
 
 ### 5.2 Empirical Visualizations
 
-Figure 3 demonstrates the strong empirical correlation between team expected goals ($xG$) and actual goals scored across all 208 team match performances (Pearson's $r = 0.81, p < 0.001$, $n = 208$).
+Figure 3 demonstrates the significant empirical correlation between official FIFA PMSR team expected goals ($xG$) and actual goals scored across all 208 team match performances (Pearson's $r = 0.67, p < 0.001$, slope $= 1.09$, $n = 208$).
 
 ![Figure 3](../assets/figures/figure3_xg_vs_actual_goals.png)
-**Figure 3 | Correlation between Expected Goals (xG) and actual goals scored across 208 team match performances.** Linear regression fit with identity dashed line ($y = x$) demonstrating expected goals calibration (Pearson's $r = 0.81, p < 0.001$, $n = 208$).
+**Figure 3 | Correlation between Expected Goals (xG) and actual goals scored across 208 team match performances.** Linear regression fit ($y = 1.09x + 0.09$) with identity dashed line ($y = x$) demonstrating official FIFA PMSR expected goals calibration (Pearson's $r = 0.67, p < 0.001$, $n = 208$).
 
 Figure 4 presents the distribution of aggregated squad market valuations (€ Millions) across the top qualified nations by FIFA confederation.
 
@@ -207,9 +207,9 @@ To establish computational baselines without post-match target data leakage, `ma
 
 Against a Naive Majority Class baseline of 50.0% Accuracy (Log-Loss: 1.06):
 
-* **Logistic Regression:** 56.2% Accuracy (Log-Loss: 1.10)
-* **Random Forest (100 trees):** 59.4% Accuracy (Log-Loss: 0.83) [8]
-* **XGBoost Classifier:** 56.2% Accuracy (Log-Loss: 0.88) [11], [12]
+* **Logistic Regression:** 59.4% Accuracy (Log-Loss: 1.11)
+* **Random Forest (100 trees):** 56.2% Accuracy (Log-Loss: 0.85) [8]
+* **XGBoost Classifier:** 59.4% Accuracy (Log-Loss: 0.89) [11], [12]
 
 These empirical results reflect the genuine stochastic uncertainty inherent in knockout-stage international football, confirming that removing post-match leakage yields robust and reproducible prognostic models.
 

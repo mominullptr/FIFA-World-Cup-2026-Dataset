@@ -136,8 +136,8 @@ def build_db():
                 match_id INTEGER NOT NULL,
                 minute INTEGER NOT NULL,
                 event_type TEXT NOT NULL,
-                team_id INTEGER NOT NULL,
-                player_id INTEGER NOT NULL,
+                team_id INTEGER,
+                player_id INTEGER,
                 FOREIGN KEY (match_id) REFERENCES matches(match_id),
                 FOREIGN KEY (team_id) REFERENCES teams(team_id),
                 FOREIGN KEY (player_id) REFERENCES squads_and_players(player_id)
@@ -332,7 +332,8 @@ def build_db():
                     
                     placeholders = ", ".join(["?"] * len(headers))
                     col_names = ", ".join([f'"{h}"' for h in headers])
-                    cursor.executemany(f"INSERT INTO {table_name} ({col_names}) VALUES ({placeholders})", reader)
+                    rows = [[None if cell == "" else cell for cell in r] for r in reader]
+                    cursor.executemany(f"INSERT INTO {table_name} ({col_names}) VALUES ({placeholders})", rows)
                     
                 print(f"  [OK] Converted {csv_name} to constrained table '{table_name}'")
             except Exception as e:

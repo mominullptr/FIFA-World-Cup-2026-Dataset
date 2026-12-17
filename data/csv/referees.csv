@@ -1,29 +1,43 @@
 referee_id,name,country,avg_cards_per_game
-1,Szymon Marciniak,Poland,4.2
-2,Daniele Orsato,Italy,4.8
-3,Michael Oliver,England,3.9
-4,Anthony Taylor,England,4.1
-5,Clément Turpin,France,3.6
-6,Danny Makkelie,Netherlands,3.8
-7,Jesús Valenzuela,Venezuela,4.9
-8,Wilton Sampaio,Brazil,4.5
-9,César Arturo Ramos,Mexico,4.0
-10,Ivan Barton,El Salvador,5.1
-11,Mustapha Ghorbal,Algeria,3.7
-12,Victor Gomes,South Africa,4.3
-13,Ma Ning,China,5.5
-14,Alireza Faghani,Australia,4.2
-15,Yoshimi Yamashita,Japan,3.4
-16,Facundo Tello,Argentina,5.0
-17,João Pinheiro,Portugal,4.7
-18,Maurizio Mariani,Italy,4.8
-19,Jalal Jayed,Morocco,4.6
-20,Slavko Vinčić,Slovenia,4.1
-21,Adham Makhadmeh,Jordan,4.2
-22,Saíd Martínez,Honduras,4.1
-23,Raphael Claus,Brazil,4.1
-24,Glenn Nyberg,Sweden,3.1
-25,Espen Eskås,Norway,2.9
-26,Yael Falcón,Argentina,5.4
-27,Gustavo Tejera,Uruguay,5.1
-28,Drew Fischer,Canada,3.3
+1,Ramon Abatti,Brazil,3.5
+2,Abdulrahman Al-Jassim,Qatar,3.5
+3,Omar Al Ali,United Arab Emirates,3.0
+4,Pierre Atcho,Gabon,1.5
+5,Iván Barton,El Salvador,3.5
+6,Dahane Beida,Mauritania,1.0
+7,Juan Gabriel Benítez,Paraguay,0.0
+8,Raphael Claus,Brazil,2.0
+9,Ismail Elfath,USA,3.25
+10,Espen Eskås,Norway,3.5
+11,Alireza Faghani,Australia,2.67
+12,Yael Falcón,Argentina,1.33
+13,Drew Fischer,Canada,1.67
+14,Cristián Garay,Chile,4.0
+15,Katia Itzel García,Mexico,0.0
+16,Mustapha Ghorbal,Algeria,2.5
+17,Alejandro Hernández Hernández,Spain,4.0
+18,Darío Herrera,Argentina,3.0
+19,Jalal Jayed,Morocco,2.0
+20,István Kovács,Romania,1.5
+21,François Letexier,France,4.0
+22,Adham Makhadmeh,Jordan,2.0
+23,Danny Makkelie,Netherlands,3.0
+24,Szymon Marciniak,Poland,3.5
+25,Maurizio Mariani,Italy,3.0
+26,Saíd Martínez,Honduras,2.33
+27,Ma Ning,China,6.0
+28,Glenn Nyberg,Sweden,2.33
+29,Michael Oliver,England,4.25
+30,Amin Omar,Egypt,2.5
+31,Tori Penso,USA,3.5
+32,João Pinheiro,Portugal,3.67
+33,César Arturo Ramos,Mexico,2.0
+34,Wilton Sampaio,Brazil,2.33
+35,Ilgiz Tantashev,Uzbekistan,2.0
+36,Anthony Taylor,England,3.33
+37,Gustavo Tejera,Uruguay,2.0
+38,Facundo Tello,Argentina,2.67
+39,Clément Turpin,France,2.0
+40,Jesús Valenzuela,Venezuela,1.0
+41,Slavko Vinčić,Slovenia,3.5
+42,Felix Zwayer,Germany,6.0

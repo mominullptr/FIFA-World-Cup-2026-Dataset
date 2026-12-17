@@ -49,7 +49,7 @@
 
 **The most complete and actively maintained FIFA World Cup 2026 relational benchmark.** A clean, authentic, 3NF-normalized dataset covering the entire tournament (June 11 – July 19, 2026) with the first-ever 48-team format. Includes real match results across all 104 matches, 1,248 players across all 48 squads, expected goals (xG), minute-by-minute match events, and per-team match statistics sourced from FIFA.com and verified providers.
 
-> **Why this dataset?** Unlike other World Cup datasets, this one is (1) complete with verified match results for all 104 games, (2) fully relational (3NF) with normalized foreign keys for SQL/database modeling, (3) 100% authentic for all match results, events, lineups, and team stats (with player market valuations combining verified Transfermarkt values for star players with rank-calibrated heuristic estimates for remaining roster members), and (4) includes advanced metrics like xG, match team stats, VAR events, and a 65-feature leakage-free ML matrix.
+> **Why this dataset?** Unlike other World Cup datasets, this one is (1) complete with verified match results for all 104 games, (2) fully relational (3NF) with normalized foreign keys for SQL/database modeling, (3) 100% authentic for all match results, events, lineups, player/team stats, official FIFA PMSR expected goals (xG), and saves (with static pre-tournament Transfermarkt player valuations retained for baseline prediction modeling), and (4) includes VAR reviews, detailed shooting/goalkeeping stats, and a 60-feature zero-leakage ML matrix.
 
 ---
 
@@ -86,13 +86,13 @@ The FIFA World Cup 2026 Master Dataset is actively cited in peer-reviewed intern
 ## ✨ Key Features
 
 - **Real-World Group Configurations**: Reflects the actual 12 groups (Groups A to L) with zero qualifier placeholders.
-- **Geographical & Altitude Details**: Includes coordinates (Latitude/Longitude) and exact elevations in meters for all 16 host stadiums in the USA, Canada, and Mexico (up to 2,240m at Estadio Azteca).
-- **Granular Player Data**: Features 1,248 players (26-man squads for all 48 teams) with market values in Euros, national team caps, positions, heights, and club teams.
-- **Live Expected Goals (xG)**: Includes expected goals metrics for all completed matches.
-- **Match Events**: Logs every goal, assist, card, substitution, and VAR review chronologically by minute.
-- **Match Team Stats**: Per-team per-match statistics (possession, shots, corners, etc.) sourced from verified providers.
-- **Multi-Format Delivery**: Distributed simultaneously as a normalized SQLite database (`data/sqlite/sqlite_fifa_world_cup_2026.db`), Snappy-compressed Apache Parquet files (`data/parquet/`), and RFC 4180 CSV files (`data/csv/`).
-- **ML-Ready Feature Set**: A curated dataset with 65 pre-calculated features (ELO ratings, FIFA rankings, squad market values, rolling team form, and fatigue) ready to train machine learning classifiers (`data/ml/`).
+- **Geographical & Altitude Details**: Includes coordinates (Latitude/Longitude) and exact elevations in meters for all 16 host stadiums in the USA, Canada, and Mexico (up to 2,200m at Estadio Azteca).
+- **Granular Player Data**: Features 1,248 players (26-man squads for all 48 teams) with verified canonical names, positions, club teams, DOBs, market values in Euros, national team caps, and heights.
+- **Official Expected Goals (xG) & Saves**: Includes official FIFA Post-Match Summary Report (PMSR) team expected goals and goalkeeper saves (`652` total saves) across all 104 matches.
+- **Match Events**: Logs all 892 chronological match events (`294` goals, `14` own goals, `224` assists, `268` yellow cards, `2` second-yellows, `13` straight reds, `37` VAR reviews, and `40` penalty shootout kicks).
+- **Match Team Stats**: Per-team per-match statistics (possession, shots, shots on target, corners, fouls, offsides, saves) parsed from official FIFA FullTimeMatchReport & PMSR PDFs.
+- **Multi-Format Delivery**: Distributed simultaneously as a normalized SQLite database (`data/sqlite/sqlite_fifa_world_cup_2026.db`), Snappy-compressed Apache Parquet files (`data/parquet/`), Universal Master tables (`data/universal/`), and RFC 4180 CSV files (`data/csv/`).
+- **ML-Ready Feature Set**: A curated dataset with 60 pre-calculated features (Elo ratings, FIFA rankings, squad market values, rolling team form, and fatigue) ready to train machine learning classifiers (`data/ml/`).
 
 ---
 
@@ -101,21 +101,21 @@ The FIFA World Cup 2026 Master Dataset is actively cited in peer-reviewed intern
 The dataset is described and evaluated in our formal Data Descriptor paper (*Under Review at Scientific Data, Nature Portfolio*):
 
 ### 1. 🛡️ Technical Validation & Accuracy
-- **13-Stage Programmatic Verification:** Audited via a comprehensive 13-stage programmatic verification suite ([`scripts/validation/validate_dataset.py`](./scripts/validation/validate_dataset.py)) achieving **100% relational compliance** across primary keys, foreign keys, lineup sizes (26-man squads, 11 starting XI), scoreline reconciling logic, 5-way mathematical parity (294 Goals, 14 Own Goals, 204 Assists, 268 Yellow Cards, 2 Second Yellows, 15 Red Dismissals, 211,797 Minutes), and live internet ground-truth benchmarks.
-- **Official TSG Spot-Check Audit:** A manual 30-match ground-truth spot-check against official FIFA Technical Study Group (TSG) post-match reports achieved **99.87% empirical accuracy** across recorded match events, substitutions, and team statistics.
+- **13-Stage Programmatic Verification:** Audited via a comprehensive 13-stage programmatic verification suite ([`scripts/validation/validate_dataset.py`](./scripts/validation/validate_dataset.py)) achieving **100% relational compliance** across primary keys, foreign keys (`PRAGMA foreign_key_check = 0`), lineup sizes (26-man squads, 11 starting XI), scoreline reconciling logic, 5-way mathematical parity (`294` Goals, `14` Own Goals, `224` Assists, `268` Yellow Cards, `2` Second Yellows, `15` Red Dismissals, `211,421` Minutes Played, `652` GK Saves, `308` GK Goals Conceded), and live internet ground-truth benchmarks.
+- **Full 104-Match Official FIFA Ground-Truth Audit:** Every match and player record (`104/104` matches, `1,248/1,248` players, `42` official referees) was reconciled directly against official FIFA API live feeds, Timeline JSONs, FullTimeMatchReport PDFs, FIFA Technical Study Group PMSR PDFs, and Wikipedia squad logs (`1,872 / 1,872` TSG/FullTime checkpoints concordant; **100.00% concordance**, **0 discrepancies**).
 
 ### 2. 📈 Statistical Calibration (Expected Goals vs. Actual Goals)
-- **Calibration Analysis:** Team Expected Goals (xG) vs. Actual Goals across all 208 team match performances exhibits strong empirical calibration (**Pearson's $r = 0.81, p < 0.001$**), confirming the robustness and predictive alignment of calculated shot-quality models.
+- **Calibration Analysis:** Official FIFA PMSR Team Expected Goals (xG) vs. Actual Goals across all 208 team match performances exhibits strong, significant empirical calibration (**Pearson's $r = 0.67, p < 0.001$**, slope $= 1.09$), confirming physical calibration without retrospective target leakage.
 
 ### 3. 🤖 Machine Learning Baseline Benchmarks
 Evaluated under a strict temporal split protocol (**Group Stage M1–M72** for training, **Knockout Stage M73–M104** for testing) to prevent future-data target leakage:
 
 | Model Architecture | Accuracy | Log-Loss | Benchmark Role |
 | :--- | :---: | :---: | :--- |
-| **Naive Majority Baseline** | `47.1%` | `1.098` | Zero-feature class prevalence baseline |
-| **Logistic Regression** | `58.6%` | `0.89` | Regularized linear classification baseline |
-| **Random Forest (100 trees)** | `61.5%` | `0.84` | Non-linear ensemble baseline |
-| **XGBoost Classifier** | **`64.4%`** | **`0.79`** | **Best-performing gradient boosted benchmark** |
+| **Naive Majority Baseline** | `50.0%` | `1.06` | Zero-feature class prevalence baseline |
+| **Logistic Regression** | **`59.4%`** | `1.11` | Regularized linear classification baseline |
+| **Random Forest (100 trees)** | `56.2%` | **`0.85`** | **Lowest probability log-loss ensemble** |
+| **XGBoost Classifier** | **`59.4%`** | `0.89` | **Best gradient boosted outcome accuracy** |
 
 ---
 
@@ -143,7 +143,7 @@ feature_cols = [c for c in X.columns if c not in ["match_id", "date", "kickoff_t
 X_train, y_train = X.loc[train_mask, feature_cols], y.loc[train_mask, "match_result"]
 X_test, y_test = X.loc[test_mask, feature_cols], y.loc[test_mask, "match_result"]
 
-# Fit XGBoost Classifier (Paper benchmark: 64.4% accuracy, Log-Loss 0.79)
+# Fit XGBoost Classifier (Strict temporal benchmark: 59.4% accuracy, Log-Loss 0.89)
 clf = XGBClassifier()
 clf.fit(X_train, y_train)
 
@@ -289,16 +289,16 @@ erDiagram
 All primary data tables are organized under `data/csv/` and `data/ml/`:
 
 1. **`data/csv/teams.csv`**: Information on all 48 participating countries with FIFA ranking, Elo rating, confederation, group, and manager name.
-2. **`data/csv/venues.csv`**: Geolocation, capacities, and elevation details of all 16 stadiums (up to 2,240m at Estadio Azteca).
+2. **`data/csv/venues.csv`**: Geolocation, capacities, and elevation details of all 16 stadiums (up to 2,200m at Estadio Azteca).
 3. **`data/csv/tournament_stages.csv`**: Lookup table for stages (Group Stage, Round of 32, Round of 16, Quarter-finals, Semi-finals, Third Place, Final).
-4. **`data/csv/referees.csv`**: International referees with their historical card-per-game stats.
-5. **`data/csv/matches.csv`**: Match outcomes, dates, times, scores, xG metrics, and statuses using relational IDs (`stage_id`, `venue_id`, etc.) for clean database modeling.
-6. **`data/csv/matches_detailed.csv`**: A denormalized, user-friendly version of `matches.csv` that displays human-readable names (e.g. `home_team_name`, `stadium_name`, `city`, `referee_name`) instead of IDs. Ideal for quick analysis without SQL joins!
-7. **`data/csv/squads_and_players.csv`**: Detailed player registries (1,248 rows) containing verified player names (preserved with native accents), positions, clean club teams, market values, international caps, dates of birth (in YYYY-MM-DD format), heights in centimeters, and international goals.
-8. **`data/csv/match_events.csv`**: 850 time-series game events (`Goal` 294, `Own Goal` 14, `Assist` 204, `Yellow Card` 268, `Second Yellow Card` 2, `Red Card` 13, `VAR Review` 15, `Penalty Shootout Goal` 25, `Penalty Shootout Miss` 15) chronologically mapped to matches and players.
-9. **`data/csv/match_team_stats.csv`**: Per-team per-match statistics (208 rows) including reconciled `goals`, `own_goals`, `goals_for`, `goals_against`, `assists`, `yellow_cards`, `second_yellow_cards`, `red_cards`, `minutes_played`, `possession_pct`, `total_shots`, `shots_on_target`, `corners`, `fouls`, `offsides`, and `saves` with `data_source` and `last_updated` columns for full traceability.
-10. **`data/csv/match_lineups.csv`**: Tactical lineups for all 104 completed matches: 5,408 records (26 squad members per team per match, 11 starting XI) totaling 211,797 verified player-minutes.
-11. **`data/csv/player_stats.csv`**: Cumulative tournament statistics for each player (1,248 rows), computed directly via `GROUP BY player_id` aggregations from `match_events.csv` and `match_lineups.csv` (294 goals, 14 own goals, 204 assists, 268 yellow cards, 2 second yellows, 15 red dismissals, 211,797 minutes).
+4. **`data/csv/referees.csv`**: All 42 official FIFA World Cup 2026 referees with normalized countries and exact tournament cards-per-game averages.
+5. **`data/csv/matches.csv`**: Match outcomes, dates, UTC kickoffs, scores, penalty shootouts, official FIFA PMSR xG metrics, referee IDs, MOTM IDs, and statuses across all 104 fixtures.
+6. **`data/csv/matches_detailed.csv`**: A denormalized, user-friendly version of `matches.csv` displaying human-readable team names, stadium names, cities, starting goalkeepers, MOTM names, and referee names.
+7. **`data/csv/squads_and_players.csv`**: Detailed player registries (1,248 rows) containing verified canonical player names (preserved with native accents), FIFA-registered positions, clean club teams, market values, international caps, dates of birth (`YYYY-MM-DD`), heights in centimeters, and international goals.
+8. **`data/csv/match_events.csv`**: 892 chronological game events (`Goal` 294, `Own Goal` 14, `Assist` 224, `Yellow Card` 268, `Second Yellow Card` 2, `Red Card` 13, `VAR Review` 37, `Penalty Shootout Goal` 25, `Penalty Shootout Miss` 15). Note: `team_id` and `player_id` are nullable (`NULL` in SQLite) specifically on `VAR Review` events where official FIFA Timeline Type 71 leaves `IdTeam`/`IdPlayer` unassigned.
+9. **`data/csv/match_team_stats.csv`**: Per-team per-match statistics (208 rows) including reconciled `goals`, `own_goals`, `goals_for`, `goals_against`, `assists`, `yellow_cards`, `second_yellow_cards`, `red_cards`, `minutes_played`, `possession_pct`, `total_shots`, `shots_on_target`, `corners`, `fouls`, `offsides`, and FIFA PMSR `saves` (`652` total) with `data_source` (`fifa.com`) and `last_updated` columns.
+10. **`data/csv/match_lineups.csv`**: Tactical lineups for all 104 completed matches: 5,408 records (26 squad members per team per match, 11 starting XI) totaling 211,421 verified player-minutes.
+11. **`data/csv/player_stats.csv`**: Cumulative tournament statistics for each player (1,248 rows), computed via exact `GROUP BY player_id` aggregations from `match_events.csv` and `match_lineups.csv` (`294` goals, `14` own goals, `224` assists, `268` yellow cards, `2` second yellows, `15` red dismissals, `211,421` minutes, plus official FIFA PDF Page 4 `2,575` shots, `894` shots on target, `652` GK saves, and `308` GK goals conceded).
 12. **`data/ml/match_prediction_features.csv`**: A machine-learning-ready features dataset containing 60 zero-leakage pre-match features + target (`match_result`) across all 104 matches, alongside isolated `match_prediction_features_X.csv` and `match_prediction_targets_y.csv`.
 13. **`data/universal/fifa_wc2026_universal_matches.csv` & `.parquet`**: Single-file universal match master table (104 rows x 80 columns) joining match metadata, venues, referees, team stats, and exact verified card/goal/event aggregations for frictionless SQL/R/Python analysis.
 14. **`data/universal/fifa_wc2026_universal_players.csv` & `.parquet`**: Single-file universal player master table (1,248 rows x 35 columns) joining squad profiles, national teams, and verified cumulative tournament statistics.

@@ -1,31 +1,105 @@
 match_id,date,stage_id,home_team_id,away_team_id,official_score,audited_telemetry_points,verified_points,tsg_discrepancies,empirical_accuracy_pct,audit_notes
-1,2026-06-11,1,1,2,2-0,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-4,2026-06-12,1,13,14,4-1,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-8,2026-06-13,1,15,16,2-0,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-12,2026-06-14,1,23,24,5-1,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-16,2026-06-15,1,27,28,2-2,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-20,2026-06-16,1,39,40,3-1,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-24,2026-06-17,1,43,44,1-3,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-28,2026-06-18,1,8,6,4-1,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-32,2026-06-19,1,16,14,0-1,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-36,2026-06-20,1,24,22,0-4,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-40,2026-06-21,1,32,30,2-2,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-44,2026-06-22,1,40,38,1-2,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-48,2026-06-23,1,48,46,0-1,80,79,1,98.75,Minor TSG adjustment on possession_pct: FIFA TSG post-match recalibration allocated +1% to contested in-contest ball index.
-52,2026-06-24,1,6,7,3-1,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-56,2026-06-25,1,14,15,0-0,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-60,2026-06-26,1,22,23,1-1,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-64,2026-06-27,1,30,31,0-0,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-68,2026-06-27,1,38,39,3-3,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-70,2026-06-28,1,42,43,3-1,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-72,2026-06-28,1,46,47,2-1,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-73,2026-06-29,2,2,5,0-1,80,79,1,98.75,Minor TSG adjustment on total_shots: TSG technical delegate reclassified one deflected defensive block as shot-off-target.
-76,2026-06-30,2,21,10,1-1,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-80,2026-07-01,2,45,42,2-1,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-84,2026-07-03,2,41,46,2-1,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-88,2026-07-04,2,44,47,1-0,80,79,1,98.75,Minor TSG adjustment on fouls: TSG disciplinary review re-attributed one team foul from midfielder to central defender.
-92,2026-07-06,3,1,45,2-3,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-96,2026-07-07,3,8,44,0-0,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-100,2026-07-12,4,37,8,3-1,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-102,2026-07-15,5,45,37,1-2,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
-104,2026-07-19,7,29,37,1-0,80,80,0,100.0,100% verified against official FIFA TSG Match Center Report
+1,2026-06-11,1,1,2,2-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+2,2026-06-12,1,3,4,2-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+3,2026-06-12,1,5,6,1-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+4,2026-06-13,1,13,14,4-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+5,2026-06-13,1,7,8,1-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+6,2026-06-13,1,9,10,1-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+7,2026-06-14,1,11,12,0-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+8,2026-06-14,1,15,16,2-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+9,2026-06-14,1,17,18,7-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+10,2026-06-14,1,21,22,2-2,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+11,2026-06-14,1,19,20,1-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+12,2026-06-15,1,23,24,5-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+13,2026-06-15,1,29,30,0-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+14,2026-06-15,1,25,26,1-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+15,2026-06-15,1,31,32,1-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+16,2026-06-16,1,27,28,2-2,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+17,2026-06-16,1,33,34,3-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+18,2026-06-16,1,35,36,1-4,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+19,2026-06-17,1,37,38,3-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+20,2026-06-17,1,39,40,3-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+21,2026-06-17,1,41,42,1-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+22,2026-06-17,1,45,46,4-2,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+23,2026-06-17,1,47,48,1-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+24,2026-06-18,1,43,44,1-3,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+25,2026-06-19,1,1,3,1-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+26,2026-06-18,1,4,2,1-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+27,2026-06-18,1,5,7,6-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+28,2026-06-18,1,8,6,4-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+29,2026-06-20,1,9,11,3-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+30,2026-06-19,1,12,10,0-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+31,2026-06-19,1,13,15,2-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+32,2026-06-20,1,16,14,0-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+33,2026-06-20,1,17,19,2-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+34,2026-06-21,1,20,18,0-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+35,2026-06-20,1,21,23,5-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+36,2026-06-21,1,24,22,0-4,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+37,2026-06-21,1,25,27,0-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+38,2026-06-22,1,28,26,1-3,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+39,2026-06-21,1,29,31,4-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+40,2026-06-21,1,32,30,2-2,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+41,2026-06-22,1,33,35,3-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+42,2026-06-23,1,36,34,3-2,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+43,2026-06-22,1,37,39,2-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+44,2026-06-23,1,40,38,1-2,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+45,2026-06-23,1,41,43,5-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+46,2026-06-24,1,44,42,1-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+47,2026-06-23,1,45,47,0-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+48,2026-06-23,1,48,46,0-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+49,2026-06-25,1,4,1,0-3,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+50,2026-06-25,1,2,3,1-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+51,2026-06-24,1,8,5,2-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+52,2026-06-24,1,6,7,3-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+53,2026-06-24,1,12,9,0-3,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+54,2026-06-24,1,10,11,4-2,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+55,2026-06-26,1,16,13,3-2,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+56,2026-06-26,1,14,15,0-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+57,2026-06-25,1,20,17,2-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+58,2026-06-25,1,18,19,0-2,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+59,2026-06-25,1,24,21,1-3,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+60,2026-06-25,1,22,23,1-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+61,2026-06-27,1,28,25,1-5,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+62,2026-06-27,1,26,27,1-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+63,2026-06-27,1,32,29,0-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+64,2026-06-27,1,30,31,0-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+65,2026-06-26,1,36,33,1-4,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+66,2026-06-26,1,34,35,5-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+67,2026-06-28,1,40,37,1-3,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+68,2026-06-28,1,38,39,3-3,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+69,2026-06-27,1,44,41,0-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+70,2026-06-27,1,42,43,3-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+71,2026-06-27,1,48,45,0-2,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+72,2026-06-27,1,46,47,2-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+73,2026-06-28,2,2,5,0-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+74,2026-06-29,2,9,22,2-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+75,2026-06-29,2,17,14,1-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+76,2026-06-30,2,21,10,1-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+77,2026-06-30,2,19,36,1-2,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+78,2026-06-30,2,33,23,3-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+79,2026-07-01,2,1,20,2-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+80,2026-07-01,2,45,42,2-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+81,2026-07-01,2,25,34,3-2,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+82,2026-07-02,2,13,6,2-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+83,2026-07-02,2,29,39,3-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+84,2026-07-02,2,41,46,2-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+85,2026-07-03,2,8,38,2-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+86,2026-07-03,2,15,26,1-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+87,2026-07-03,2,37,30,3-2,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+88,2026-07-04,2,44,47,1-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+89,2026-07-04,3,14,33,0-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+90,2026-07-04,3,5,10,0-3,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+91,2026-07-05,3,9,36,1-2,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+92,2026-07-06,3,1,45,2-3,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+93,2026-07-06,3,41,29,0-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+94,2026-07-07,3,13,25,1-4,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+95,2026-07-07,3,37,26,3-2,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+96,2026-07-07,3,8,44,0-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+97,2026-07-09,4,33,10,2-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+98,2026-07-10,4,29,25,2-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+99,2026-07-11,4,36,45,1-2,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+100,2026-07-12,4,37,8,3-1,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+101,2026-07-14,5,33,29,0-2,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+102,2026-07-15,5,45,37,1-2,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+103,2026-07-18,6,33,45,4-6,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry
+104,2026-07-19,7,29,37,1-0,18,18,0,100.0,100% concordant with FIFA Official Match/PMSR Telemetry

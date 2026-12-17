@@ -188,7 +188,7 @@ erDiagram
   * `match_id` $\rightarrow$ `matches.match_id`
   * `team_id` $\rightarrow$ `teams.team_id` (Player's squad team; for `Own Goal` events, `team_id` represents the player's team that conceded the own goal)
   * `player_id` $\rightarrow$ `squads_and_players.player_id`
-* **Event Types**: `Goal` (294), `Own Goal` (14), `Assist` (204), `Yellow Card` (35), `Red Card` (12), `VAR Review` (12), `Penalty Shootout Goal` (18), `Penalty Shootout Miss` (12).
+* **Event Types**: `Goal` (294), `Own Goal` (14), `Assist` (224), `Yellow Card` (268), `Second Yellow Card` (2), `Red Card` (13), `VAR Review` (37), `Penalty Shootout Goal` (25), `Penalty Shootout Miss` (15) — totaling 892 chronological events. Note that `team_id` and `player_id` are nullable (`NULL` in SQLite) specifically on `VAR Review` events where official FIFA Timeline Type 71 records leave team/player unassigned.
 
 ---
 
@@ -250,5 +250,5 @@ When importing this dataset into **Power BI** or building a relational database 
 * Similar to `matches_detailed.csv`, `match_prediction_features.csv` is a flat, denormalized spreadsheet designed specifically for **Machine Learning modeling** (training classifiers, predicting match outcomes, xG regression, etc.). It should **not** be joined to the core transactional relational model.
 
 ### **5. Universal Master Exports (`data/universal/`)**
-* **`fifa_wc2026_universal_matches.csv` / `.parquet`** (104 rows $\times$ 77 columns): Single-table denormalized match master export combining `matches`, `tournament_stages`, `venues`, `referees`, `teams`, `match_team_stats`, and exact verified card/goal/assist/minute totals (`total_yellow_cards = 273`, `total_red_cards = 15`, `total_goals = 294`, `total_own_goals = 14`, `total_assists = 204`, `total_minutes_played = 211,797`).
-* **`fifa_wc2026_universal_players.csv` / `.parquet`** (1,248 rows $\times$ 34 columns): Single-table denormalized player master export combining `squads_and_players`, `teams`, and `player_stats` for zero-join SQL, R (`sqldf`), and Python analysis.
+* **`fifa_wc2026_universal_matches.csv` / `.parquet`** (104 rows $\times$ 80 columns): Single-table denormalized match master export combining `matches`, `tournament_stages`, `venues`, `referees`, `teams`, `match_team_stats`, and exact verified card/goal/assist/minute totals (`total_yellow_cards = 268`, `total_second_yellow_cards = 2`, `total_red_cards = 15`, `total_goals = 294`, `total_own_goals = 14`, `total_assists = 224`, `total_minutes_played = 211,421`).
+* **`fifa_wc2026_universal_players.csv` / `.parquet`** (1,248 rows $\times$ 35 columns): Single-table denormalized player master export combining `squads_and_players`, `teams`, and `player_stats` for zero-join SQL, R (`sqldf`), and Python analysis.
